@@ -10,7 +10,7 @@ const week = () => Math.floor(Date.now() / (7 * 864e5));
 export async function draftsFor(b: { name: string; city?: string | null; category?: string | null; place_id?: string | null; website?: string | null; assets?: any; setup?: any }): Promise<Draft[]> {
   const photos: string[] = b.assets?.photos ?? [];
   const pick = (i: number) => photos.length ? photos[(week() + i) % photos.length] : undefined;
-  const city = b.city ?? "LA";
+  const city = b.city ?? "town";
   const tags = ["#" + tagify(b.name), "#" + tagify(city) + (b.category ? tagify(b.category) : "local"), "#shoplocal", "#" + tagify(city)].filter(t => t.length > 2).slice(0, 4).join(" ");
   const link = b.website ? `\n\n🔗 ${b.website.replace(/^https?:\/\//, "")}` : "";
   const reviewLink = b.place_id ? `https://search.google.com/local/writereview?placeid=${b.place_id}` : null;

@@ -1,8 +1,8 @@
 # Lokly
 
-> Lokly (lokly.pro) is a local marketing platform for small businesses, based in Downtown Los Angeles. Lokly manages Google Business Profiles, builds websites, gets businesses more Google reviews, and runs social media, email/text campaigns, postcard mailers and ads, all in one place with one monthly bill. Every client gets a results app on their phone showing Google views, calls and directions.
+> Lokly (lokly.pro) is a local marketing platform for small businesses, serving businesses across the US and based in Los Angeles. Lokly manages Google Business Profiles, builds websites, gets businesses more Google reviews, and runs social media, email/text campaigns, postcard mailers and ads, all in one place with one monthly bill. Every client gets a results app on their phone showing Google views, calls and directions.
 
-Lokly serves restaurants, cafés, bars, food trucks, barbershops, salons, nail salons, jewelers, auto repair and detailing shops, tattoo studios, laundromats, florists, bakeries, pet groomers, retail and other local service businesses in Los Angeles and Southern California, and works with businesses across the US.
+Lokly serves restaurants, cafés, bars, food trucks, barbershops, salons, nail salons, jewelers, auto repair and detailing shops, tattoo studios, laundromats, florists, bakeries, pet groomers, retail and other local service businesses across the United States, with in-person setup in Los Angeles and Southern California.
 
 ## Pricing
 - Free Google report: see your Google Business Profile score and what to fix, in about a minute: https://lokly.pro/grader

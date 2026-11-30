@@ -167,7 +167,7 @@ export default function Page() {
             <label>What you sell<input required placeholder="e.g. tacos, haircuts, jewelry repair" value={form.keyword} onChange={e => setForm({ ...form, keyword: e.target.value })} /></label>
             <label>Street address <span className="muted">(optional)</span><input autoComplete="street-address" placeholder="123 Main St" value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} /></label>
             <div className="row">
-              <label>City or area<input required autoComplete="address-level2" placeholder="Downtown LA" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} /></label>
+              <label>City or area<input required autoComplete="address-level2" placeholder="Your city" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} /></label>
               <label>Business phone <span className="muted">(optional)</span><input type="tel" autoComplete="tel" placeholder="(213) 555-0100" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></label>
             </div>
             <label>Website <span className="muted">(optional)</span><input inputMode="url" autoComplete="url" placeholder="yourbusiness.com" value={form.url} onChange={e => setForm({ ...form, url: e.target.value })} onBlur={e => { const v = e.target.value.trim(); if (v && !/^https?:\/\//.test(v)) setForm(f => ({ ...f, url: "https://" + v })); }} /></label>
@@ -221,7 +221,7 @@ function ReportView({ r, onReset }: { r: Report; onReset: () => void }) {
       {(r as any).manual && (r as any).manual.hasGoogle !== "yes" && !r.placeId && (
         <div className="nogbp"><b>You're not showing up on Google Maps yet.</b> When people nearby search for what you sell, you're not in the results. We'll create and verify your Google Business Profile as part of Google Management. <a href="#plan">Get set up</a></div>
       )}
-      {typeof window !== "undefined" && (/src=outreach|src=card|src=email|src=instagram|src=facebook/.test(location.search) || !!sessionStorage.getItem("lokly_src")) ? (
+      {typeof window !== "undefined" ? (
         <div className="fixcta">
           <div><b>We'll fix {failed.length ? `all ${failed.length} issues` : "your profile"} for $25 a month.</b>
             <p className="small">Review replies, weekly posts and offers, fresh photos, and a monthly report. Month to month, cancel anytime. Free NFC review card included.</p></div>
@@ -258,7 +258,7 @@ function ReportView({ r, onReset }: { r: Report; onReset: () => void }) {
 
       {loggedIn === false && <Gate r={r} failed={failed} />}
 
-      {loggedIn && <SaveReport r={r} pct={pct} />}
+      {loggedIn && <SaveReport r={r} pct={pct} fixes={failed.slice(0, 3).map(c => c.title)} />}
 
       {loggedIn && SECTIONS.map(s => <SectionView key={s.key} id={s.key} label={s.label} checks={r.checks.filter(c => c.section === s.key)}
         note={s.key === "local" && !r.placesConnected ? "Google Maps isn't connected yet, so listing and ranking checks were skipped."
@@ -340,14 +340,14 @@ function Item({ c }: { c: Check }) {
   );
 }
 
-function SaveReport({ r, pct }: { r: Report; pct: number }) {
+function SaveReport({ r, pct, fixes }: { r: Report; pct: number; fixes: string[] }) {
   const [f, setF] = useState({ name: "", email: "", phone: "" });
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [err, setErr] = useState<string | null>(null);
   async function save(e: React.FormEvent) {
     e.preventDefault(); setState("busy"); setErr(null);
     const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...f, businessName: r.businessName, website: r.url, placeId: r.placeId, city: r.city, score: pct, src: (new URLSearchParams(location.search).get("src") ?? (typeof sessionStorage !== "undefined" && sessionStorage.getItem("lokly_src")) ?? "web") }) });
+      body: JSON.stringify({ ...f, fixes, businessName: r.businessName, website: r.url, placeId: r.placeId, city: r.city, score: pct, src: (new URLSearchParams(location.search).get("src") ?? (typeof sessionStorage !== "undefined" && sessionStorage.getItem("lokly_src")) ?? "web") }) });
     if (res.ok) setState("done"); else { setErr((await res.json()).error ?? "Couldn't save. Try again."); setState("idle"); }
   }
   if (state === "done") return <div className="card saved"><b>Report saved.</b><p className="muted small">We'll send a copy to {f.email} and follow up with what to fix first.</p></div>;

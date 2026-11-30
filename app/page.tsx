@@ -36,7 +36,7 @@ export default function Home() {
       <section className="sh-hero">
         <div className="wrap">
           <h1 className="sh-title">Get found by the people on your block.</h1>
-          <p className="sh-lead">Lokly builds your website, runs your Google Business Profile every week, and answers every review. We're in Downtown LA and we come to you.</p>
+          <p className="sh-lead">Lokly builds your website, runs your Google Business Profile every week, and answers every review. Local shops across the US, all done for you. No call center, no long contract.</p>
           <SearchHero cta="Check my business" />
           <p className="sh-note">Free report in about a minute. No sign-up.</p>
         </div>
@@ -97,8 +97,8 @@ export default function Home() {
 
       <section className="sh-end">
         <div className="wrap">
-          <h2 className="sh-title sm">We'll stop by.</h2>
-          <p className="sh-lead">No call center and no long contract. We set everything up at your shop, and you can text us when your hours or specials change.</p>
+          <h2 className="sh-title sm">A real person, not a call center.</h2>
+          <p className="sh-lead">We set everything up for you, wherever you are, and you can text us anytime your hours or specials change.</p>
           <SearchHero cta="Check my business" />
         </div>
       </section>

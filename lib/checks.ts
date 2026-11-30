@@ -118,7 +118,7 @@ export function runWebsiteChecks(i: GradeInput): Check[] {
     status: title ? pf(title.length >= 30 && title.length <= 65) : "fail",
     found: title ? `${title.length} characters` : "None", expected: "30–65 characters" });
   add({ id: "title-city", section: "search", group: "Metadata", title: "Page title includes the service area",
-    why: "Local searches like \"near me\" or \"in Downtown LA\" match titles that name the area.",
+    why: "Local searches like \"near me\" or \"in [your city]\" match titles that name the area.",
     status: needCity(has(title, city)), found: title ?? "None", expected: city });
   add({ id: "title-kw", section: "search", group: "Metadata", title: "Page title includes relevant keywords",
     why: "Name what you sell in the title so Google knows when to show you.",
