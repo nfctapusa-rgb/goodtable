@@ -6,7 +6,8 @@ async function go(req: Request) {
   const sp = new URL(req.url).searchParams;
   const id = sp.get("p") ?? "", t = sp.get("t") ?? "";
   if (!dbReady() || !/^\d+$/.test(id) || ptoken(id) !== t) return false;
-  const [p] = await (await db())`SELECT email FROM prospects WHERE id = ${Number(id)}` as any[];
+  const sql = await db();
+  const [p] = await sql`SELECT email FROM prospects WHERE id = ${Number(id)}` as any[];
   if (p) await suppress(p.email, "unsubscribed");
   return !!p;
 }

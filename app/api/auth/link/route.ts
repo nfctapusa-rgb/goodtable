@@ -9,7 +9,8 @@ export async function POST(req: Request) {
   const f = await req.formData();
   const email = String(f.get("email") ?? "").trim().toLowerCase();
   if (dbReady() && /@/.test(email)) {
-    const [u] = await (await db())`SELECT id, name FROM users WHERE email = ${email}` as any[];
+    const sql = await db();
+    const [u] = await sql`SELECT id, name FROM users WHERE email = ${email}` as any[];
     if (u) await sendEmail(email, "Your Lokly sign-in link", signInHtml(u.name, magicUrl(u.id, 1))).catch(() => null);
   }
   return NextResponse.redirect(new URL("/login?sent=1", req.url), 303);

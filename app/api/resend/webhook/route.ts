@@ -15,6 +15,7 @@ export async function POST(req: Request) {
   const to: string[] = ev.data?.to ?? [];
   if (ev.type === "email.bounced") for (const e of to) await suppress(e, "bounced");
   if (ev.type === "email.complained") for (const e of to) await suppress(e, "complaint");
-  if (ev.type === "email.delivered" && ev.data?.email_id) await (await db())`UPDATE prospects SET notes = NULL WHERE resend_id = ${ev.data.email_id}`;
+  const sql = await db();
+  if (ev.type === "email.delivered" && ev.data?.email_id) await sql`UPDATE prospects SET notes = NULL WHERE resend_id = ${ev.data.email_id}`;
   return NextResponse.json({ ok: true });
 }
