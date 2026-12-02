@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Arto's Deli x Lokly</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Archivo:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#221E1C;--paper:#FBF6EC;--cream:#F3EADB;--wine:#7E1F24;--wine2:#9A2A2F;--gold:#C49A4A;--olive:#5E6B3A;--soft:#5A514A;--softd:#D9CDBB}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden}
+body{font-family:Archivo,Arial,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;align-items:center;overflow:auto;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .45s ease;transform:translateX(30px);background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 48px) max(24px,env(safe-area-inset-right,0px)) 110px max(24px,env(safe-area-inset-left,0px))}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-30px)}
+.dark{background:var(--ink);color:var(--cream)}
+.wine{background:var(--wine);color:var(--cream)}
+.in{width:100%;max-width:1240px;margin:0 auto}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);margin-bottom:16px}
+.dark .eyebrow,.wine .eyebrow{color:var(--gold)}
+h1{font-size:clamp(2.8rem,8vw,6rem)}
+h2{font-size:clamp(2rem,5vw,3.8rem)}
+h3{font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.lead{font-size:clamp(1.05rem,1.8vw,1.35rem);line-height:1.5;color:var(--soft);max-width:44ch;margin-top:20px}
+.dark .lead,.wine .lead{color:var(--softd)}
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:820px){.split{grid-template-columns:1.1fr .9fr;gap:64px}}
+.split img{width:100%;max-height:70vh;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.price{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(3.5rem,8vw,6rem);color:var(--wine);line-height:1;margin-top:20px}
+.price small{font-size:.4em;color:var(--soft)}
+.tag{display:inline-block;margin-top:14px;background:var(--gold);color:var(--ink);font-weight:700;padding:8px 16px;border-radius:40px;font-size:.95rem}
+ul.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+ul.checks li{position:relative;padding-left:34px;font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.45}
+ul.checks li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border-radius:50%;background:var(--olive)}
+ul.checks li::after{content:"";position:absolute;left:6px;top:calc(.2em + 5px);width:8px;height:5px;border-left:2px solid var(--cream);border-bottom:2px solid var(--cream);transform:rotate(-45deg)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,30,28,.95),rgba(34,30,28,.55) 60%,rgba(34,30,28,.2))}
+.rel{position:relative}
+.steps{display:grid;gap:16px;margin-top:32px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr);gap:24px}}
+.step{background:var(--cream);padding:28px;border-radius:6px}
+.wine .step{background:var(--wine2)}
+.step .n{font-family:"DM Serif Display",Georgia,serif;font-size:3rem;color:var(--wine);line-height:1}
+.wine .step .n{color:var(--cream)}
+.step h3{margin:8px 0}
+.step p{color:var(--soft);line-height:1.5}
+.wine .step p{color:var(--cream)}
+.stats{display:grid;gap:20px;margin-top:32px}
+@media(min-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#2E2926;border:1px solid #4A413C;border-radius:6px;padding:28px}
+.stat .big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(3rem,6vw,4.5rem);color:var(--gold);line-height:1;margin:10px 0 14px}
+.stat p{color:var(--softd);line-height:1.6;font-variant-numeric:tabular-nums}
+.fine{margin-top:20px;font-size:.85rem;color:#BFB3A3}
+.shots{display:flex;gap:20px;align-items:flex-end;margin-top:32px}
+.shots .d{flex:1;min-width:0;border-radius:8px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shots .m{width:22%;max-width:220px;border-radius:20px;border:5px solid var(--cream);aspect-ratio:9/19;object-fit:cover;object-position:top}
+.domains{display:grid;gap:12px;margin-top:32px}
+@media(min-width:820px){.domains{grid-template-columns:1fr 1fr;gap:16px}}
+.dom{background:var(--paper);color:var(--ink);padding:18px 24px;border-radius:6px;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(1.3rem,2.6vw,2rem)}
+.dom.pick{background:var(--gold)}
+.offers{display:grid;gap:20px;margin-top:32px}
+@media(min-width:820px){.offers{grid-template-columns:1fr 1fr}}
+.offer{border:3px solid var(--ink);padding:32px;border-radius:6px;background:var(--paper)}
+.offer.hot{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.offer .big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(3rem,6vw,4.5rem);line-height:1;margin:12px 0}
+.offer p{line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:20px 32px;border-radius:4px;font-size:1rem;background:var(--wine);color:var(--cream);border:0;cursor:pointer}
+.btn.light{background:var(--cream);color:var(--wine)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+/* controls */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(34,30,28,.92);backdrop-filter:blur(8px)}
+.bar button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(243,234,219,.35);background:transparent;color:var(--cream);font-size:1.4rem;cursor:pointer}
+.bar button:disabled{opacity:.3}
+.dots{flex:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(243,234,219,.3)}
+.dots span.on{background:var(--gold);width:26px;border-radius:5px}
+.count{color:var(--softd);font-size:.9rem;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide dark">
+  <img class="hero-bg" src="/demo/artos/img/hero.jpg" alt="">
+  <div class="shade"></div>
+  <div class="in rel">
+    <p class="eyebrow">Arto’s Deli × Lokly</p>
+    <h1>Get Arto’s found online.</h1>
+    <p class="lead">How more Downtown LA lunch crowds find you on Google, see your menu, and walk into St. Vincent’s Court.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">Step 1 · Google Management</p>
+      <h2>Show up when Downtown LA searches “gyro near me.”</h2>
+      <p class="price">$25<small>/month</small></p>
+      <span class="tag">Founding price, locked for life</span>
+      <ul class="checks">
+        <li>Weekly posts and fresh food photos on your Google profile</li>
+        <li>Review strategy and replies, so more 5-stars show up</li>
+        <li>Monthly report: Google views, calls and directions</li>
+      </ul>
+    </div>
+    <img src="/demo/artos/img/gyro-plate.jpg" alt="Arto's gyro plate">
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Your neighbors on 7th Street</p>
+    <h2>Two blocks away, it’s already working.</h2>
+    <div class="stats">
+      <div class="stat"><h3>Flamebachi · 225 W 7th St</h3><p class="big">+56%</p><p>Google appearances: 24,397, up from 15,667<br>Direction requests: 240, up from 154<br>Website clicks: 128, up from 92 (+39%)</p></div>
+      <div class="stat"><h3>Corleone Pizza · 310 W 7th St</h3><p class="big">+64%</p><p>Website clicks from Google: 82, up from 50<br>Google appearances: 10,841, up from 8,958 (+21%)<br>Customer actions: 212, up from 170 (+25%)</p></div>
+    </div>
+    <p class="fine">Google Business Profile data, Oct 13 – Nov 30, 2026 vs the same-length period before.</p>
+  </div>
+</section>
+
+<section class="slide wine">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">Included free</p>
+      <h2>A Google review card on the counter.</h2>
+      <p class="lead">Customers tap their phone on the card and land right on Arto’s Google review page. No searching, no typing.</p>
+      <div class="steps">
+        <div class="step"><p class="n">Tap</p><p>Phone to the card</p></div>
+        <div class="step"><p class="n">Rate</p><p>Review page opens</p></div>
+        <div class="step"><p class="n">Rank</p><p>More reviews, higher on Maps</p></div>
+      </div>
+    </div>
+    <img src="/demo/artos/img/baklava2.jpg" alt="Pistachio baklava">
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Done for you</p>
+    <h2>Setup takes you one minute. We do the rest.</h2>
+    <div class="steps">
+      <div class="step"><p class="n">1</p><h3>Add us</h3><p>You add Lokly as a manager on your Google profile. One invite, that’s it.</p></div>
+      <div class="step"><p class="n">2</p><h3>We build</h3><p>We pull your logo, colors and food photos into your brand kit automatically.</p></div>
+      <div class="step"><p class="n">3</p><h3>We run it</h3><p>Posts, photos and review replies every week. You see results on your phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">Also free · Lokly Menu</p>
+      <h2>Your menu board, online and touchless.</h2>
+      <p class="lead">We turn the board out front into a digital menu with your logo and specials. Customers scan a QR code on the table or the sign.</p>
+      <ul class="checks">
+        <li>Update prices and specials any time, no reprinting</li>
+        <li>QR code for tables, the counter and the sidewalk sign</li>
+        <li>Linked from your Google profile</li>
+      </ul>
+    </div>
+    <img src="/demo/artos/img/board-lunch.jpg" alt="Arto's sandwich board">
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Step 2 · We already built it</p>
+    <h2>This is what Arto’s could look like online.</h2>
+    <div class="shots">
+      <img class="d" src="/demo/artos/img/site-desk.jpg" alt="Arto's website on a laptop">
+      <img class="m" src="/demo/artos/img/site-mob.jpg" alt="Arto's website on a phone">
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">Website Package</p>
+      <h2>Website + Google, handled.</h2>
+      <p class="price">$299<small> one time</small></p>
+      <ul class="checks">
+        <li>The full Arto’s website, built and live on your own domain</li>
+        <li>3 months of Google management included free</li>
+        <li>Then $39/month: hosting, Google management, up to 3 changes a week</li>
+      </ul>
+    </div>
+    <img src="/demo/artos/img/philly.jpg" alt="Philly cheesesteak">
+  </div>
+</section>
+
+<section class="slide wine">
+  <div class="in">
+    <p class="eyebrow">Step 3 · Your web address</p>
+    <h2>Pick your name. We register a .com for you.</h2>
+    <div class="domains">
+      <p class="dom pick">artosdeli.com</p>
+      <p class="dom">artosbroadwaydeli.com</p>
+      <p class="dom">artosdtla.com</p>
+      <p class="dom">eatartos.com</p>
+      <p class="dom">artosdelila.com</p>
+      <p class="dom">artosgyros.com</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Let’s get started</p>
+    <h2>Which one fits Arto’s?</h2>
+    <div class="offers">
+      <div class="offer"><h3>Google Management</h3><p class="big">$25<span style="font-size:.45em">/mo</span></p><p>Weekly Google posts and photos, review card, free online menu, monthly report.</p></div>
+      <div class="offer hot"><h3>Website Package</h3><p class="big">$299</p><p>Website on your domain, 3 months of Google management free, then $39/mo with hosting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <img class="hero-bg" src="/demo/artos/img/storefront.jpg" alt="">
+  <div class="shade"></div>
+  <div class="in rel">
+    <p class="eyebrow">Your turn</p>
+    <h1>Try your new website.</h1>
+    <p class="lead">Tap through it like a customer would: the menu, the reviews, directions, and Call to Order.</p>
+    <div class="ctas">
+      <a class="btn light" href="/demo/artos">Open Arto’s website →</a>
+      <a class="btn" href="/demo/artos/menu">See the menu page</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<nav class="bar" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">→</button>
+</nav>
+
+<script>
+const S=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
+S.forEach(()=>dots.appendChild(document.createElement('span')));
+let i=0;
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i)});
+[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+document.getElementById('count').textContent=(i+1)+' / '+S.length;
+document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;
+history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
+let x0=null,y0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));x0=null},{passive:true});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
