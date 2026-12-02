@@ -18,5 +18,20 @@ export async function POST(req: Request) {
       if (!left.length) out.users = (out.users ?? 0) + (await sql`DELETE FROM users WHERE id = ${o.user_id} RETURNING id` as any[]).length;
     }
   }
+  // bots=1: remove bot sign-ups (random mixed-case names, no LeadSnap profile, free plan, no payments).
+  if (f.get("bots") === "1") {
+    const bots = await sql`SELECT b.id, b.name FROM businesses b WHERE b.leadsnap_id IS NULL AND coalesce(b.plan,'free') = 'free'
+      AND b.name ~ '^[A-Za-z]{12,}$' AND b.name ~ '[a-z][A-Z]' AND b.created_at > now() - interval '60 days'` as any[];
+    out.bots = bots.map((x: any) => x.name);
+    for (const x of bots) {
+      const owners = await sql`SELECT user_id FROM memberships WHERE business_id = ${x.id}` as any[];
+      await sql`DELETE FROM leads WHERE business_name = ${x.name}`.catch(() => null);
+      await sql`DELETE FROM businesses WHERE id = ${x.id}`;
+      for (const o of owners) {
+        const left = await sql`SELECT 1 FROM memberships WHERE user_id = ${o.user_id} LIMIT 1` as any[];
+        if (!left.length) await sql`DELETE FROM users WHERE id = ${o.user_id}`;
+      }
+    }
+  }
   return NextResponse.json(out);
 }

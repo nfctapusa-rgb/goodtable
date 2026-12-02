@@ -10,6 +10,12 @@ export async function POST(req: Request) {
   const email = String(b.email ?? "").trim().toLowerCase();
   const password = String(b.password ?? "");
   const name = String(b.name ?? "").trim().slice(0, 80) || null;
+  // Bot filter: real signups come from our form (it sends how long the page was open and leaves the hidden field empty).
+  // Bots post straight to this URL with random-letter names and dotted Gmail addresses. Answer "ok" so they don't adapt.
+  const nm = String(b.name ?? "") + " " + String(b.businessName ?? "");
+  const randomName = /\b(?=[A-Za-z]*[a-z][A-Z])[A-Za-z]{12,}\b/.test(nm) && !/\s/.test(String(b.name ?? "").trim());
+  const dotted = /^([a-z0-9]\.){3,}/.test(email.split("@")[0]) || /\.\./.test(email.split("@")[0]);
+  if (b.website || !(Number(b.t) >= 2500) || randomName || dotted) return NextResponse.json({ ok: true });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return NextResponse.json({ error: "Enter a valid email." }, { status: 400 });
   if (password.length < 8) return NextResponse.json({ error: "Password must be at least 8 characters." }, { status: 400 });
   const sql = await db();
