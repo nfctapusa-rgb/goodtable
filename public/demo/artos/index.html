@@ -184,6 +184,8 @@ footer .stamp{color:var(--cream)}
 .mcta a.main{background:var(--cream);color:var(--wine);border-color:var(--cream);flex:1.6}
 @media(min-width:860px){.mcta{display:none}}
 
+img[src*="/img/"]{object-position:right bottom}
+.hero img{object-position:center}
 .reveal{transform:translateY(18px);transition:transform .7s ease}
 .reveal.in{transform:none}
 </style>
@@ -214,7 +216,7 @@ footer .stamp{color:var(--cream)}
 
 <main id="top">
   <section class="hero" style="padding-block:0">
-    <img src="/demo/artos/img/gyro.jpg" alt="Lamb and beef gyro wrapped in foil with tzatziki and pickled peppers" fetchpriority="high">
+    <img src="/demo/artos/img/hero.jpg" alt="Gyro plate with pita, hummus and tzatziki on a table in St. Vincent's Court" fetchpriority="high">
     <div class="wrap">
       <span class="badge label">Family owned • Downtown LA</span>
       <h1>A Downtown LA <em>Original.</em></h1>
@@ -245,8 +247,8 @@ footer .stamp{color:var(--cream)}
         <p>It's a fast lunch for people who work downtown, with portions sized for people who actually skipped breakfast.</p>
       </div>
       <figure class="reveal">
-        <img src="/demo/artos/img/storefront-night.jpg" alt="Arto's Broadway Deli at dusk, string lights over the awning and the counter lit inside" loading="lazy">
-        <figcaption class="label">659 S Broadway, G104</figcaption>
+        <img src="/demo/artos/img/storefront.jpg" alt="Outdoor tables in front of the Broadway Deli awning" loading="lazy">
+        <figcaption class="label">Lunch in the courtyard</figcaption>
       </figure>
     </div>
   </section>
@@ -256,12 +258,12 @@ footer .stamp{color:var(--cream)}
       <span class="eyebrow label">Signature plates</span>
       <h2>What Locals Come Back For</h2>
       <div class="sig-grid">
-        <article class="dish reveal"><img src="/demo/artos/img/gyro.jpg" alt="Gyro on pita" loading="lazy"><div class="txt"><h3>The Gyro</h3><p>Lamb &amp; beef gyro on pita with onion, tomato and lettuce.</p></div></article>
-        <article class="dish type reveal"><div class="txt"><span class="big">Philly</span><div><h3>Philly Cheesesteak</h3><p>A classic grilled steak sandwich with cheese, on a long roll.</p></div></div></article>
-        <article class="dish reveal"><img src="/demo/artos/img/lentil.jpg" alt="Lentil patties plate" loading="lazy"><div class="txt"><h3>Lentil Patties</h3><p>Vegetarian lentil patties with potato salad, tomato and pickles.</p></div></article>
-        <article class="dish type reveal" style="background:var(--olive)"><div class="txt"><span class="big">Plate</span><div><h3>Gyro Plate</h3><p>A generous gyro portion served with sides.</p></div></div></article>
-        <article class="dish reveal"><img src="/demo/artos/img/baklava.jpg" alt="Square of pistachio baklava" loading="lazy"><div class="txt"><h3>Baklava</h3><p>Layered pastry with chopped pistachio and syrup.</p></div></article>
-        <article class="dish reveal"><img src="/demo/artos/img/fries.jpg" alt="Seasoned steak fries" loading="lazy"><div class="txt"><h3>The Fries</h3><p>Thick-cut and seasoned. Order them with everything.</p></div></article>
+        <article class="dish reveal"><img src="/demo/artos/img/gyro.jpg" alt="The Gyro" loading="lazy"><div class="txt"><h3>The Gyro</h3><p>Lamb &amp; beef gyro with grilled peppers and onions, hummus, salad and pita.</p></div></article>
+        <article class="dish reveal"><img src="/demo/artos/img/philly.jpg" alt="Philly Cheesesteak" loading="lazy"><div class="txt"><h3>Philly Cheesesteak</h3><p>Grilled steak, peppers and melted cheese on a soft long roll.</p></div></article>
+        <article class="dish reveal"><img src="/demo/artos/img/gyro-plate.jpg" alt="Gyro Plate" loading="lazy"><div class="txt"><h3>Gyro Plate</h3><p>A generous gyro portion over rice, with hummus, salad and pita.</p></div></article>
+        <article class="dish reveal"><img src="/demo/artos/img/wrap.jpg" alt="Wraps To Go" loading="lazy"><div class="txt"><h3>Wraps To Go</h3><p>Gyro rolled tight with tomato and peppers, tzatziki on the side.</p></div></article>
+        <article class="dish reveal"><img src="/demo/artos/img/lentil.jpg" alt="Lentil Patties" loading="lazy"><div class="txt"><h3>Lentil Patties</h3><p>Vegetarian lentil patties with potato salad, tomato and pickles.</p></div></article>
+        <article class="dish reveal"><img src="/demo/artos/img/baklava2.jpg" alt="Baklava" loading="lazy"><div class="txt"><h3>Baklava</h3><p>Flaky layered pastry loaded with pistachio and syrup.</p></div></article>
       </div>
     </div>
   </section>
@@ -284,12 +286,15 @@ footer .stamp{color:var(--cream)}
         <div class="gal-ctl"><button id="gPrev" aria-label="Previous photo">←</button><button id="gNext" aria-label="Next photo">→</button></div>
       </div>
       <div class="gal-row" id="gal" tabindex="0" aria-label="Food photo gallery">
-        <figure><img src="/demo/artos/img/gyro.jpg" alt="Gyro" loading="lazy"><figcaption>Gyro on pita</figcaption></figure>
-        <figure><img src="/demo/artos/img/board-lunch.jpg" alt="Sandwich board out front listing deli sandwiches" loading="lazy"><figcaption>The sandwich board out front</figcaption></figure>
-        <figure><img src="/demo/artos/img/baklava.jpg" alt="Baklava" loading="lazy"><figcaption>Baklava</figcaption></figure>
-        <figure><img src="/demo/artos/img/board-salads.jpg" alt="Salads and sandwiches board" loading="lazy"><figcaption>Salads &amp; plates board (older photo)</figcaption></figure>
-        <figure><img src="/demo/artos/img/fries.jpg" alt="Fries" loading="lazy"><figcaption>Fries</figcaption></figure>
-        <figure><img src="/demo/artos/img/lentil.jpg" alt="Lentil patties" loading="lazy"><figcaption>Veggie lentil patties</figcaption></figure>
+        <figure><img src="/demo/artos/img/gyro-bowl.jpg" alt="Gyro on lettuce, low-carb style" loading="lazy"><figcaption>Gyro on lettuce, low-carb style</figcaption></figure>
+        <figure><img src="/demo/artos/img/fries.jpg" alt="Seasoned steak fries" loading="lazy"><figcaption>Seasoned steak fries</figcaption></figure>
+        <figure><img src="/demo/artos/img/storefront.jpg" alt="Lunch in the courtyard" loading="lazy"><figcaption>Lunch in the courtyard</figcaption></figure>
+        <figure><img src="/demo/artos/img/baklava.jpg" alt="Pistachio baklava" loading="lazy"><figcaption>Pistachio baklava</figcaption></figure>
+        <figure><img src="/demo/artos/img/board-lunch.jpg" alt="The sandwich board out front" loading="lazy"><figcaption>The sandwich board out front</figcaption></figure>
+        <figure><img src="/demo/artos/img/alley.jpg" alt="St. Vincent's Court, off Broadway" loading="lazy"><figcaption>St. Vincent's Court, off Broadway</figcaption></figure>
+        <figure><img src="/demo/artos/img/wrap.jpg" alt="Gyro wraps" loading="lazy"><figcaption>Gyro wraps</figcaption></figure>
+        <figure><img src="/demo/artos/img/board-salads.jpg" alt="Salads &amp; plates board (older photo)" loading="lazy"><figcaption>Salads &amp; plates board (older photo)</figcaption></figure>
+        <figure><img src="/demo/artos/img/storefront-night.jpg" alt="Evenings under the lights" loading="lazy"><figcaption>Evenings under the lights</figcaption></figure>
       </div>
     </div>
   </section>
@@ -322,7 +327,7 @@ footer .stamp{color:var(--cream)}
         </div>
       </div>
       <div style="display:grid;gap:16px">
-      <figure class="reveal" style="margin:0"><img src="/demo/artos/img/storefront.jpg" alt="The Broadway Deli awning in St. Vincent's Courtyard, with outdoor tables and the sandwich board out front" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(243,234,219,.25)"><figcaption class="label" style="margin-top:10px;color:#E6D9A8">Look for the green awning</figcaption></figure>
+      <figure class="reveal" style="margin:0"><img src="/demo/artos/img/alley.jpg" alt="St. Vincent's Court, the brick lane off Broadway in St. Vincent's Courtyard, with outdoor tables and the sandwich board out front" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(243,234,219,.25)"><figcaption class="label" style="margin-top:10px;color:#E6D9A8">Walk in off Broadway</figcaption></figure>
       <div class="map reveal" aria-hidden="true" style="aspect-ratio:2/1;max-width:none">
         <svg viewBox="0 100 400 200" preserveAspectRatio="xMidYMid slice">
           <g stroke="#EFE7D6" stroke-opacity=".22" stroke-width="1" fill="none">
