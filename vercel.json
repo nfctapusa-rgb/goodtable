@@ -23,6 +23,10 @@
     {
       "path": "/api/cron/prospect",
       "schedule": "35 15 * * 1-5"
+    },
+    {
+      "path": "/api/cron/radar",
+      "schedule": "47 14 * * *"
     }
   ]
 }

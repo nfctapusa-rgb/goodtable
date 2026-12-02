@@ -10,7 +10,7 @@ export const unsubUrl = (userId: string) => `${SITE()}/api/unsubscribe?u=${userI
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
-function layout(title: string, paras: string[], cta: { label: string; href: string } | null, userId: string, marketing: boolean) {
+export function layout(title: string, paras: string[], cta: { label: string; href: string } | null, userId: string, marketing: boolean) {
   return `<!doctype html><html><body style="margin:0;background:#F4F7F9;font-family:Arial,Helvetica,sans-serif;color:#142133">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border:1px solid #DCE3E9;border-radius:16px">

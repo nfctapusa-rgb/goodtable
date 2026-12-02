@@ -121,7 +121,7 @@ export const cityOf = (p: Place) =>
 
 const host = (u?: string) => { try { return new URL(u!).hostname.replace(/^www\./, ""); } catch { return ""; } };
 
-export interface Ranking { query: string; position: number | null; top: string[] }
+export interface Ranking { query: string; position: number | null; top: string[]; leader?: { name: string; reviews: number; rating: number | null } }
 
 export async function runLocalChecks(opts: {
   businessName: string; city?: string; keyword?: string; siteUrl?: string; place?: Place;
@@ -175,7 +175,9 @@ export async function runLocalChecks(opts: {
       for (const query of [`best ${opts.keyword} in ${opts.city}`, `${opts.keyword} near ${opts.city}`]) {
         const res = await searchPlaces(query);
         const idx = place ? res.findIndex(p => p.id === place!.id) : -1;
-        rankings.push({ query, position: idx >= 0 ? idx + 1 : null, top: res.slice(0, 10).map(p => p.displayName?.text ?? "") });
+        const lead = res.find(p => p.id !== place?.id);
+        rankings.push({ query, position: idx >= 0 ? idx + 1 : null, top: res.slice(0, 10).map(p => p.displayName?.text ?? ""),
+          leader: lead ? { name: lead.displayName?.text ?? "", reviews: lead.userRatingCount ?? 0, rating: lead.rating ?? null } : undefined });
       }
     }
     return { connected: true, checks, rankings, place };

@@ -5,20 +5,21 @@ import { servicesFor } from "@/lib/accounts";
 import { planById } from "@/lib/plans";
 import { db, dbReady } from "@/lib/db";
 import { currentUser } from "@/lib/auth";
-import { RescanButton, BizSwitcher } from "./client";
+import { RescanButton, BizSwitcher, AskLokly } from "./client";
+import { signalsFor, morningThree } from "@/lib/radar";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Dashboard | Lokly" };
 
 
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ b?: string; requested?: string; upgraded?: string; billing?: string; social?: string; invited?: string }> }) {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ b?: string; fix?: string; requested?: string; upgraded?: string; billing?: string; social?: string; invited?: string }> }) {
   if (!dbReady()) return <main className="narrow"><section className="hero"><h1>Dashboard</h1><p className="note">The database isn't connected yet. Add a Postgres database to this Vercel project to turn on accounts.</p></section></main>;
   const user = await currentUser();
   if (!user) redirect("/login");
   const sql = await db();
   const bizList = await sql`SELECT b.id, b.name, b.plan, b.website, b.address, b.place_id, b.stats_url, b.leadsnap_id, b.status, b.trial_ends_at, b.stripe_customer_id, b.assets, b.addons, b.social FROM businesses b
     JOIN memberships m ON m.business_id = b.id WHERE m.user_id = ${user.id} ORDER BY b.created_at`;
-  const { b, requested, upgraded, billing, social, invited } = await searchParams;
+  const { b, fix, requested, upgraded, billing, social, invited } = await searchParams;
   const managerEmail = process.env.GBP_MANAGER_EMAIL ?? "nfctapusa@gmail.com";
   const autoSocial = !!process.env.AYRSHARE_API_KEY;
   const biz = bizList.find(x => x.id === b) ?? bizList[0];
@@ -35,7 +36,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const checks: any[] = latest?.data?.checks ?? [];
   const todo = checks.filter(c => c.status === "fail").sort((a, b) => b.weight - a.weight);
   const paid = biz.plan !== "free" && biz.status !== "canceled";
-  const tasks = await sql`SELECT key, title, who, done FROM tasks WHERE business_id = ${biz.id} ORDER BY sort` as any[];
+  const allTasks = await sql`SELECT key, title, who, done FROM tasks WHERE business_id = ${biz.id} ORDER BY sort` as any[];
+  const tasks = allTasks.filter(t => !t.key.startsWith("fix:"));
+  const fixing = allTasks.filter(t => t.key.startsWith("fix:") && !t.done);
+  const sig = await signalsFor(sql, { ...biz, leadsnap_id: biz.leadsnap_id }).catch(() => null);
+  const radar = sig ? morningThree(sig.items) : [];
   const doneN = tasks.filter(t => t.done).length;
   const services = servicesFor(biz);
   const socialOn = biz.plan === "pro" || (biz.addons ?? []).includes("social");
@@ -90,6 +95,19 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             </ol>
             <form method="post" action="/api/gbp-invite"><input type="hidden" name="b" value={biz.id} /><button className="btn dark sm">I sent the invite</button></form>
             <p className="small muted">Don't have a Google profile yet, or can't find it? Text us and we'll set it up with you.</p>
+          </div>
+        )}
+        {radar.length > 0 && (
+          <div className="card radar" id="radar">
+            <div className="gs-head"><b>Lokly Radar</b><span className="muted small">{sig?.scannedAt ? `From your scan on ${new Date(sig.scannedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : "Today"}</span></div>
+            <ul>{radar.map(i => <li key={i.key}><i aria-hidden="true">{i.kind === "problem" ? "⚠️" : i.kind === "win" ? "✅" : "💡"}</i><div><b>{i.title}</b><span className="muted small">{i.fix}</span></div></li>)}</ul>
+          </div>
+        )}
+        <AskLokly businessId={biz.id} hasScan={!!latest} autoFix={!!fix} />
+        {fixing.length > 0 && (
+          <div className="card">
+            <div className="gs-head"><b>Lokly is working on</b><span className="muted small">{fixing.length} open</span></div>
+            <ul className="tasks">{fixing.map(t => <li key={t.key}><span className="tk" aria-hidden="true" />{t.title}<em>{t.who === "owner" ? "You" : "Lokly"}</em></li>)}</ul>
           </div>
         )}
         {tasks.length > 0 && doneN < tasks.length && (

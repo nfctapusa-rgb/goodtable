@@ -110,7 +110,7 @@ input:focus{border-color:var(--ink)}
 html,body{overflow-x:clip;max-width:100%}img,video,iframe,svg{max-width:100%}pre,code{white-space:pre-wrap;word-break:break-word}
 .card,.report,.summary,.item,.row{min-width:0}
 .dial small{font-size:8px;line-height:1.1;opacity:.7;max-width:64px;margin:2px auto 0}
-.scores.growth{grid-template-columns:repeat(5,1fr)}
+.scores.growth{grid-template-columns:repeat(6,1fr)}
 @media (max-width:560px){.scores.growth{grid-template-columns:repeat(3,1fr)}}
 .losing ul{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:10px}
 .losing li{display:flex;gap:10px;align-items:flex-start}
