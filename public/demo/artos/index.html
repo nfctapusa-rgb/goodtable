@@ -186,19 +186,23 @@ footer .stamp{color:var(--cream)}
 
 .reveal{transform:translateY(18px);transition:transform .7s ease}
 .reveal.in{transform:none}
+.pagehead{background:var(--char);color:var(--cream);padding-block:clamp(56px,8vw,96px)}
+.pagehead .eyebrow{color:var(--gold)}
+.pagehead h1{font-size:clamp(2.8rem,7vw,5rem)}
+.pagehead p{color:#D9CDBB;max-width:52ch;margin:16px 0 0;font-size:1.1rem}
+.nav ul a[aria-current="page"]{color:var(--gold);opacity:1}
+.more{display:flex;justify-content:center;margin-top:40px}
 </style>
 </head>
 <body>
-
-
 <header class="nav">
   <div class="wrap">
-    <a class="stamp" href="#top" aria-label="Arto's Deli home"><b>ARTO'S</b><span>DELI</span></a>
+    <a class="stamp" href="/demo/artos" aria-label="Arto's Deli home"><b>ARTO'S</b><span>DELI</span></a>
     <ul>
-      <li><a class="label" href="#menu">Menu</a></li>
-      <li><a class="label" href="#about">About</a></li>
-      <li><a class="label" href="#reviews">Reviews</a></li>
-      <li><a class="label" href="#location">Location</a></li>
+      <li><a class="label" href="/demo/artos/menu">Menu</a></li>
+      <li><a class="label" href="/demo/artos/about">About</a></li>
+      <li><a class="label" href="/demo/artos/reviews">Reviews</a></li>
+      <li><a class="label" href="/demo/artos/visit">Visit</a></li>
     </ul>
     <a class="btn btn-wine" href="tel:+12136283515">Call to order</a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
@@ -207,11 +211,10 @@ footer .stamp{color:var(--cream)}
   </div>
   <nav class="drawer" id="drawer" hidden>
     <div class="wrap">
-      <a href="#menu">Menu</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#location">Location</a>
+      <a href="/demo/artos/menu">Menu</a><a href="/demo/artos/about">About</a><a href="/demo/artos/reviews">Reviews</a><a href="/demo/artos/visit">Visit</a>
     </div>
   </nav>
 </header>
-
 <main id="top">
   <section class="hero" style="padding-block:0">
     <img src="/demo/artos/img/hero.jpg" alt="Gyro plate with pita, hummus and tzatziki on a table in St. Vincent's Court" fetchpriority="high">
@@ -221,7 +224,7 @@ footer .stamp{color:var(--cream)}
       <p class="lead">Classic deli sandwiches, Greek favorites, and Mediterranean comfort food served in the heart of Downtown Los Angeles.</p>
       <div class="ctas">
         <a class="btn btn-wine" href="tel:+12136283515" data-order>Order now</a>
-        <a class="btn btn-ghost" href="#menu">View menu</a>
+        <a class="btn btn-ghost" href="/demo/artos/menu">View menu</a>
       </div>
       <p class="addr label">659 S Broadway · Downtown LA</p>
     </div>
@@ -236,21 +239,6 @@ footer .stamp{color:var(--cream)}
     </div>
   </div>
 
-  <section class="story" id="about">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="eyebrow label">Our story</span>
-        <h2>A Downtown LA Original</h2>
-        <p>Arto's is a family-run neighborhood deli in the Historic Core. Hot sandwiches on a long roll sit next to gyros, shawarma and plates on the same counter, so the deli regulars and the gyro regulars end up in the same line.</p>
-        <p>It's a fast lunch for people who work downtown, with portions sized for people who actually skipped breakfast.</p>
-      </div>
-      <figure class="reveal">
-        <img src="/demo/artos/img/storefront.jpg" alt="Outdoor tables in front of the Broadway Deli awning" loading="lazy">
-        <figcaption class="label">Lunch in the courtyard</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="sig">
     <div class="wrap">
       <span class="eyebrow label">Signature plates</span>
@@ -263,37 +251,7 @@ footer .stamp{color:var(--cream)}
         <article class="dish reveal"><img src="/demo/artos/img/lentil.jpg" alt="Lentil Patties" loading="lazy"><div class="txt"><h3>Lentil Patties</h3><p>Vegetarian lentil patties with potato salad, tomato and pickles.</p></div></article>
         <article class="dish reveal"><img src="/demo/artos/img/baklava2.jpg" alt="Baklava" loading="lazy"><div class="txt"><h3>Baklava</h3><p>Flaky layered pastry loaded with pistachio and syrup.</p></div></article>
       </div>
-    </div>
-  </section>
-
-  <section id="menu">
-    <div class="wrap">
-      <div class="menu-head">
-        <div><span class="eyebrow label">The board</span><h2>Menu</h2></div>
-        <p class="note">Sample menu for this preview. Prices change, so call <a href="tel:+12136283515">(213) 628-3515</a> for today's pricing.</p>
-      </div>
-      <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="menu-list" id="menuList" role="tabpanel"></div>
-    </div>
-  </section>
-
-  <section class="gallery">
-    <div class="wrap">
-      <div class="menu-head">
-        <div><span class="eyebrow label">From the counter</span><h2>On the Table</h2></div>
-        <div class="gal-ctl"><button id="gPrev" aria-label="Previous photo">←</button><button id="gNext" aria-label="Next photo">→</button></div>
-      </div>
-      <div class="gal-row" id="gal" tabindex="0" aria-label="Food photo gallery">
-        <figure><img src="/demo/artos/img/gyro-bowl.jpg" alt="Gyro on lettuce, low-carb style"><figcaption>Gyro on lettuce, low-carb style</figcaption></figure>
-        <figure><img src="/demo/artos/img/fries.jpg" alt="Seasoned steak fries"><figcaption>Seasoned steak fries</figcaption></figure>
-        <figure><img src="/demo/artos/img/storefront.jpg" alt="Lunch in the courtyard"><figcaption>Lunch in the courtyard</figcaption></figure>
-        <figure><img src="/demo/artos/img/baklava.jpg" alt="Pistachio baklava"><figcaption>Pistachio baklava</figcaption></figure>
-        <figure><img src="/demo/artos/img/board-lunch.jpg" alt="The sandwich board out front"><figcaption>The sandwich board out front</figcaption></figure>
-        <figure><img src="/demo/artos/img/alley.jpg" alt="St. Vincent's Court, off Broadway"><figcaption>St. Vincent's Court, off Broadway</figcaption></figure>
-        <figure><img src="/demo/artos/img/wrap.jpg" alt="Gyro wraps"><figcaption>Gyro wraps</figcaption></figure>
-        <figure><img src="/demo/artos/img/board-salads.jpg" alt="Salads &amp; plates board (older photo)"><figcaption>Salads &amp; plates board (older photo)</figcaption></figure>
-        <figure><img src="/demo/artos/img/storefront-night.jpg" alt="Evenings under the lights"><figcaption>Evenings under the lights</figcaption></figure>
-      </div>
+      <div class="more"><a class="btn btn-wine" href="/demo/artos/menu">See the full menu</a></div>
     </div>
   </section>
 
@@ -305,49 +263,10 @@ footer .stamp{color:var(--cream)}
         <figure class="rev reveal"><blockquote>What a great mom and pop deli.</blockquote><cite>Joe R. · Google review</cite></figure>
         <figure class="rev reveal"><blockquote>Fresh and fluffy with a slight outer crunch.</blockquote><cite>Joe R., on the bread · Google review</cite></figure>
         <figure class="rev reveal"><blockquote>They also have the best baklava!</blockquote><cite>Jay S. · Google review</cite></figure>
-        <figure class="rev reveal"><blockquote>The owner is a very nice and polite man… the staff is great.</blockquote><cite>Guilherme S. · Google review</cite></figure>
-        <figure class="rev reveal"><blockquote>My fave is the roast beef sando, the Philly steak sando, and the gyro plate.</blockquote><cite>Steve G. · Google review</cite></figure>
-        <figure class="rev reveal"><blockquote>Everything is made with love.</blockquote><cite>Jay S. · Google review</cite></figure>
       </div>
+      <div class="more"><a class="btn btn-ghost" href="/demo/artos/reviews">Read more reviews</a></div>
     </div>
   </section>
-
-  <section class="loc" id="location">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow label">The hidden gem</span>
-        <h2>Find Us Inside St. Vincent's Courtyard</h2>
-        <p style="margin-top:20px">Tucked into Downtown LA's Historic Core, Arto's is the kind of neighborhood spot you might walk past once, and then keep coming back to.</p>
-        <address>659 S Broadway G104<br>Los Angeles, CA 90014</address>
-        <div class="ctas">
-          <a class="btn" style="background:var(--cream);color:var(--olive)" href="https://www.google.com/maps/dir/?api=1&destination=659+S+Broadway+G104+Los+Angeles+CA+90014" target="_blank" rel="noopener">Get directions</a>
-          <a class="btn btn-ghost" href="tel:+12136283515">Call Arto's</a>
-        </div>
-      </div>
-      <div style="display:grid;gap:16px">
-      <figure class="reveal" style="margin:0"><img src="/demo/artos/img/alley.jpg" alt="St. Vincent's Court, the brick lane off Broadway in St. Vincent's Courtyard, with outdoor tables and the sandwich board out front" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(243,234,219,.25)"><figcaption class="label" style="margin-top:10px;color:#E6D9A8">Walk in off Broadway</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="hours">
-    <div class="wrap">
-      <div class="card">
-        <span class="eyebrow label">Hours</span>
-        <h2 style="font-size:2.4rem">When we're open</h2>
-        <dl id="hoursList"></dl>
-        <small>Hours may change. Call ahead to confirm.</small>
-      </div>
-      <div class="contact">
-        <span class="eyebrow label">Call to order</span>
-        <h2 style="font-size:2.4rem">Pick up in minutes.</h2>
-        <a class="phone" href="tel:+12136283515">(213) 628-3515</a>
-        <p>659 S Broadway G104, Los Angeles, CA 90014</p>
-        <p>Instagram: <a href="https://www.instagram.com/artos.broadway.deli/" target="_blank" rel="noopener">@artos.broadway.deli</a></p>
-      </div>
-    </div>
-  </section>
-
   <section class="final">
     <img src="/demo/artos/img/storefront-night.jpg" alt="" loading="lazy" style="opacity:.45">
     <div class="wrap">
@@ -360,22 +279,19 @@ footer .stamp{color:var(--cream)}
     </div>
   </section>
 </main>
-
 <footer>
   <div class="wrap">
     <div>
-      <a class="stamp" href="#top"><b>ARTO'S</b><span>DELI</span></a>
+      <a class="stamp" href="/demo/artos"><b>ARTO'S</b><span>DELI</span></a>
       <p style="margin-top:18px">659 S Broadway G104<br>Los Angeles, CA 90014</p>
     </div>
     <div><span class="label" style="color:var(--gold)">Contact</span><ul style="margin-top:12px"><li><a href="tel:+12136283515">(213) 628-3515</a></li><li><a href="https://www.instagram.com/artos.broadway.deli/" target="_blank" rel="noopener">@artos.broadway.deli</a></li></ul></div>
-    <div><span class="label" style="color:var(--gold)">Explore</span><ul style="margin-top:12px"><li><a href="#menu">Menu</a></li><li><a href="#about">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#location">Location</a></li><li><a href="tel:+12136283515">Call</a></li></ul></div>
+    <div><span class="label" style="color:var(--gold)">Explore</span><ul style="margin-top:12px"><li><a href="/demo/artos/menu">Menu</a></li><li><a href="/demo/artos/about">About</a></li><li><a href="/demo/artos/reviews">Reviews</a></li><li><a href="/demo/artos/visit">Visit</a></li><li><a href="tel:+12136283515">Call</a></li></ul></div>
     <div><span class="label" style="color:var(--gold)">Hours</span><p style="margin-top:12px">Mon–Fri 9:00 AM – 4:30 PM<br>Sat–Sun Closed</p></div>
     <div class="fine"><span>© 2026 Arto's Deli</span><span>Website concept preview by Lokly</span></div>
   </div>
 </footer>
-
 <div class="mcta"><a class="main" href="tel:+12136283515">Call to order</a><a href="https://www.google.com/maps/dir/?api=1&destination=659+S+Broadway+G104+Los+Angeles+CA+90014" target="_blank" rel="noopener">Directions</a></div>
-
 <script>
 /* ---- EDIT HERE: owner-editable content ---- */
 const CONFIG = {
@@ -400,7 +316,7 @@ const MENU = {
 /* ------------------------------------------- */
 
 if (CONFIG.orderUrl) document.querySelectorAll('[data-order]').forEach(a=>{a.href=CONFIG.orderUrl;a.target="_blank"});
-document.getElementById('hoursList').innerHTML = CONFIG.hours.map(([d,h])=>`<dt>${d}</dt><dd class="${h==='Closed'?'closed':''}">${h}</dd>`).join('');
+const hl=document.getElementById('hoursList'); if(hl) hl.innerHTML = CONFIG.hours.map(([d,h])=>`<dt>${d}</dt><dd class="${h==='Closed'?'closed':''}">${h}</dd>`).join('');
 
 const tabs=document.getElementById('tabs'), list=document.getElementById('menuList');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -408,21 +324,20 @@ function show(cat){
   [...tabs.children].forEach(b=>b.setAttribute('aria-selected', b.dataset.cat===cat));
   list.innerHTML = MENU[cat].map(([n,d,p])=>`<div class="item"><div><h4>${esc(n)}</h4>${d?`<small>${esc(d)}</small>`:''}</div><span class="price">${p?esc(p):'Ask today’s price'}</span></div>`).join('');
 }
-Object.keys(MENU).forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.dataset.cat=c;b.setAttribute('role','tab');b.id='tab-'+i;b.onclick=()=>show(c);tabs.appendChild(b)});
-show("Sandwiches");
+if(tabs) Object.keys(MENU).forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.dataset.cat=c;b.setAttribute('role','tab');b.id='tab-'+i;b.onclick=()=>show(c);tabs.appendChild(b)});
+if(tabs) show("Sandwiches");
 
 const t=document.getElementById('menuToggle'), dr=document.getElementById('drawer');
 t.onclick=()=>{const o=dr.hidden;dr.hidden=!o;t.setAttribute('aria-expanded',o)};
 dr.querySelectorAll('a').forEach(a=>a.onclick=()=>{dr.hidden=true;t.setAttribute('aria-expanded',false)});
 
 const gal=document.getElementById('gal');
-const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+14),behavior:'smooth'});
+if(gal){const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+14),behavior:'smooth'});
 document.getElementById('gPrev').onclick=()=>step(-1);document.getElementById('gNext').onclick=()=>step(1);
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});}
 
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
 else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 </script>
-
 </body>
 </html>

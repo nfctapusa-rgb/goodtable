@@ -1,1 +1,1 @@
-module.exports = { async rewrites(){ return [{ source: '/demo/artos', destination: '/demo/artos/index.html' }]; }, typescript: { ignoreBuildErrors: true }, eslint: { ignoreDuringBuilds: true } };
+module.exports = { async rewrites(){ return [{ source: '/demo/artos', destination: '/demo/artos/index.html' },{ source: '/demo/artos/:page(menu|about|reviews|visit)', destination: '/demo/artos/:page.html' }]; }, typescript: { ignoreBuildErrors: true }, eslint: { ignoreDuringBuilds: true } };
