@@ -97,7 +97,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .sig-grid{display:grid;gap:20px;margin-top:44px;grid-template-columns:1fr}
 @media(min-width:640px){.sig-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.sig-grid{grid-template-columns:repeat(3,1fr)}}
-.dish{position:relative;overflow:hidden;background:#1a1716;min-height:340px;display:flex;align-items:flex-end}
+.dish{position:relative;overflow:hidden;background:#1a1716;aspect-ratio:4/5;display:flex;align-items:flex-end}
 .dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .dish:hover img{transform:scale(1.05)}
 .dish::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,17,16,.92))}
@@ -184,8 +184,6 @@ footer .stamp{color:var(--cream)}
 .mcta a.main{background:var(--cream);color:var(--wine);border-color:var(--cream);flex:1.6}
 @media(min-width:860px){.mcta{display:none}}
 
-img[src*="/img/"]{object-position:right bottom}
-.hero img{object-position:center}
 .reveal{transform:translateY(18px);transition:transform .7s ease}
 .reveal.in{transform:none}
 </style>
@@ -286,15 +284,15 @@ img[src*="/img/"]{object-position:right bottom}
         <div class="gal-ctl"><button id="gPrev" aria-label="Previous photo">←</button><button id="gNext" aria-label="Next photo">→</button></div>
       </div>
       <div class="gal-row" id="gal" tabindex="0" aria-label="Food photo gallery">
-        <figure><img src="/demo/artos/img/gyro-bowl.jpg" alt="Gyro on lettuce, low-carb style" loading="lazy"><figcaption>Gyro on lettuce, low-carb style</figcaption></figure>
-        <figure><img src="/demo/artos/img/fries.jpg" alt="Seasoned steak fries" loading="lazy"><figcaption>Seasoned steak fries</figcaption></figure>
-        <figure><img src="/demo/artos/img/storefront.jpg" alt="Lunch in the courtyard" loading="lazy"><figcaption>Lunch in the courtyard</figcaption></figure>
-        <figure><img src="/demo/artos/img/baklava.jpg" alt="Pistachio baklava" loading="lazy"><figcaption>Pistachio baklava</figcaption></figure>
-        <figure><img src="/demo/artos/img/board-lunch.jpg" alt="The sandwich board out front" loading="lazy"><figcaption>The sandwich board out front</figcaption></figure>
-        <figure><img src="/demo/artos/img/alley.jpg" alt="St. Vincent's Court, off Broadway" loading="lazy"><figcaption>St. Vincent's Court, off Broadway</figcaption></figure>
-        <figure><img src="/demo/artos/img/wrap.jpg" alt="Gyro wraps" loading="lazy"><figcaption>Gyro wraps</figcaption></figure>
-        <figure><img src="/demo/artos/img/board-salads.jpg" alt="Salads &amp; plates board (older photo)" loading="lazy"><figcaption>Salads &amp; plates board (older photo)</figcaption></figure>
-        <figure><img src="/demo/artos/img/storefront-night.jpg" alt="Evenings under the lights" loading="lazy"><figcaption>Evenings under the lights</figcaption></figure>
+        <figure><img src="/demo/artos/img/gyro-bowl.jpg" alt="Gyro on lettuce, low-carb style"><figcaption>Gyro on lettuce, low-carb style</figcaption></figure>
+        <figure><img src="/demo/artos/img/fries.jpg" alt="Seasoned steak fries"><figcaption>Seasoned steak fries</figcaption></figure>
+        <figure><img src="/demo/artos/img/storefront.jpg" alt="Lunch in the courtyard"><figcaption>Lunch in the courtyard</figcaption></figure>
+        <figure><img src="/demo/artos/img/baklava.jpg" alt="Pistachio baklava"><figcaption>Pistachio baklava</figcaption></figure>
+        <figure><img src="/demo/artos/img/board-lunch.jpg" alt="The sandwich board out front"><figcaption>The sandwich board out front</figcaption></figure>
+        <figure><img src="/demo/artos/img/alley.jpg" alt="St. Vincent's Court, off Broadway"><figcaption>St. Vincent's Court, off Broadway</figcaption></figure>
+        <figure><img src="/demo/artos/img/wrap.jpg" alt="Gyro wraps"><figcaption>Gyro wraps</figcaption></figure>
+        <figure><img src="/demo/artos/img/board-salads.jpg" alt="Salads &amp; plates board (older photo)"><figcaption>Salads &amp; plates board (older photo)</figcaption></figure>
+        <figure><img src="/demo/artos/img/storefront-night.jpg" alt="Evenings under the lights"><figcaption>Evenings under the lights</figcaption></figure>
       </div>
     </div>
   </section>
@@ -328,21 +326,6 @@ img[src*="/img/"]{object-position:right bottom}
       </div>
       <div style="display:grid;gap:16px">
       <figure class="reveal" style="margin:0"><img src="/demo/artos/img/alley.jpg" alt="St. Vincent's Court, the brick lane off Broadway in St. Vincent's Courtyard, with outdoor tables and the sandwich board out front" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(243,234,219,.25)"><figcaption class="label" style="margin-top:10px;color:#E6D9A8">Walk in off Broadway</figcaption></figure>
-      <div class="map reveal" aria-hidden="true" style="aspect-ratio:2/1;max-width:none">
-        <svg viewBox="0 100 400 200" preserveAspectRatio="xMidYMid slice">
-          <g stroke="#EFE7D6" stroke-opacity=".22" stroke-width="1" fill="none">
-            <path d="M0 80h400M0 170h400M0 260h400M0 340h400M90 0v400M300 0v400"/>
-          </g>
-          <path d="M195 0v400" stroke="#EFE7D6" stroke-opacity=".7" stroke-width="10"/>
-          <text x="207" y="30" fill="#EFE7D6" font-family="Oswald,sans-serif" font-size="13" letter-spacing="3">S BROADWAY</text>
-          <text x="20" y="160" fill="#EFE7D6" fill-opacity=".6" font-family="Oswald,sans-serif" font-size="11" letter-spacing="2">W 6TH ST</text>
-          <text x="20" y="250" fill="#EFE7D6" fill-opacity=".6" font-family="Oswald,sans-serif" font-size="11" letter-spacing="2">W 7TH ST</text>
-          <rect x="120" y="180" width="70" height="70" fill="#7E1F24" fill-opacity=".35" stroke="#C49A4A" stroke-dasharray="4 4"/>
-          <text x="124" y="272" fill="#E6D9A8" font-family="Oswald,sans-serif" font-size="10" letter-spacing="1.5">ST. VINCENT'S CT</text>
-          <circle cx="155" cy="215" r="13" fill="#7E1F24" stroke="#F3EADB" stroke-width="3"/>
-          <circle cx="155" cy="215" r="28" fill="none" stroke="#F3EADB" stroke-opacity=".4"/>
-        </svg>
-      </div>
       </div>
     </div>
   </section>
