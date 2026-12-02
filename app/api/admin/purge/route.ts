@@ -2,8 +2,13 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 
 // Admin cleanup: delete test leads by business name, and a test business account (with its owner if they have nothing else).
-export async function POST(req: Request) {
-  const f = await req.formData();
+export async function GET(req: Request) {
+  const u = new URL(req.url); if (u.searchParams.get("bots") !== "1") return new NextResponse("Not found", { status: 404 });
+  const fd = new FormData(); fd.set("key", u.searchParams.get("key") ?? ""); fd.set("bots", "1");
+  return run(fd);
+}
+export async function POST(req: Request) { return run(await req.formData()); }
+async function run(f: FormData) {
   if (!process.env.ADMIN_KEY || f.get("key") !== process.env.ADMIN_KEY) return new NextResponse("Not found", { status: 404 });
   const sql = await db();
   const names = String(f.get("names") ?? "").split("|").map(s => s.trim()).filter(Boolean);
