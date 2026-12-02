@@ -3,6 +3,7 @@ import { runWebsiteChecks, score, type Check } from "@/lib/checks";
 import { runLocalChecks, getPlace, cityOf, placesKey, searchPlaces, placeFromCid, type Place } from "@/lib/places";
 import { saveLead, reportScore } from "@/lib/leads";
 import { track } from "@/lib/track";
+import { growthScore } from "@/lib/growth";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -119,6 +120,7 @@ export async function POST(req: Request) {
     } : null,
     gradedAt: new Date().toISOString(),
     scores: { search: score(checks, "search"), experience: score(checks, "experience"), local: score(checks, "local") },
+    growth: growthScore(checks, local.rankings, local.place ? { reviews: local.place.userRatingCount ?? 0, rating: local.place.rating ?? null } : null),
     manual: placeId ? null : manual,
     placesConnected: local.connected, placesError: local.error, rankings: local.rankings, checks,
   };

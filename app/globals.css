@@ -109,3 +109,11 @@ input:focus{border-color:var(--ink)}
 /* Mobile guards: nothing may push the page wider than the screen */
 html,body{overflow-x:clip;max-width:100%}img,video,iframe,svg{max-width:100%}pre,code{white-space:pre-wrap;word-break:break-word}
 .card,.report,.summary,.item,.row{min-width:0}
+.dial small{font-size:8px;line-height:1.1;opacity:.7;max-width:64px;margin:2px auto 0}
+.scores.growth{grid-template-columns:repeat(5,1fr)}
+@media (max-width:560px){.scores.growth{grid-template-columns:repeat(3,1fr)}}
+.losing ul{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:10px}
+.losing li{display:flex;gap:10px;align-items:flex-start}
+.losing li i{color:#FF5A4A;font-style:normal;font-size:12px;line-height:1.6}
+.losing li small{display:block;font-size:12px;opacity:.6}
+.losing .tiny{margin-top:12px}

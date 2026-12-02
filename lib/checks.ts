@@ -178,6 +178,11 @@ export function runWebsiteChecks(i: GradeInput): Check[] {
     why: "A blocking robots.txt hides your site from Google and AI search.",
     status: i.robotsTxt == null ? "unknown"
       : pf(!/User-agent:\s*\*\s*[\r\n]+\s*Disallow:\s*\/\s*$/im.test(i.robotsTxt)) });
+  const aiBlocked = i.robotsTxt == null ? null : blockedAiBots(i.robotsTxt);
+  add({ id: "ai-bots", section: "search", group: "AI search", title: "AI assistants are allowed to read your site",
+    why: "ChatGPT, Claude, Perplexity and Gemini can only recommend what their crawlers are allowed to read.",
+    status: aiBlocked == null ? "unknown" : pf(aiBlocked.length === 0),
+    found: aiBlocked == null ? undefined : aiBlocked.length ? `Blocked: ${aiBlocked.join(", ")}` : "No AI crawlers blocked", weight: 2 });
   add({ id: "ssr", section: "search", group: "Crawling", title: "Content visible without JavaScript",
     why: "Many crawlers and AI assistants don't run JavaScript. An empty shell looks like an empty site.",
     status: pf(!jsShell), found: `${words} words in raw HTML`, weight: 2 });
@@ -230,6 +235,30 @@ export function runWebsiteChecks(i: GradeInput): Check[] {
     status: pf(i.bytes < 500_000), found: `${Math.round(i.bytes / 1024)} KB HTML`, expected: "< 500 KB" });
 
   return c;
+}
+
+const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended"];
+
+/** AI crawlers whose robots.txt group (or the * group, if they have none) disallows the whole site. */
+export function blockedAiBots(robots: string): string[] {
+  const groups: { agents: string[]; rules: string[] }[] = [];
+  let cur: { agents: string[]; rules: string[] } | null = null;
+  for (const raw of robots.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, "").trim();
+    const m = line.match(/^([\w-]+)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2].trim();
+    if (k === "user-agent") {
+      if (!cur || cur.rules.length) { cur = { agents: [], rules: [] }; groups.push(cur); }
+      cur.agents.push(v.toLowerCase());
+    } else if (cur && (k === "disallow" || k === "allow")) cur.rules.push(`${k}:${v}`);
+  }
+  const blocksAll = (g?: { rules: string[] }) => !!g && g.rules.includes("disallow:/") && !g.rules.some(r => r === "allow:/");
+  const star = groups.find(g => g.agents.includes("*"));
+  return AI_BOTS.filter(b => {
+    const own = groups.find(g => g.agents.includes(b.toLowerCase()));
+    return own ? blocksAll(own) : blocksAll(star);
+  });
 }
 
 export function score(checks: Check[], section: Section) {

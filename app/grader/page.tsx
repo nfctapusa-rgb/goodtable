@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PlanCards } from "../plancards";
+import { PILLAR_LABEL, type GrowthScore, type Pillar } from "@/lib/growth";
 
 type Status = "pass" | "fail" | "unknown";
 interface Check { id: string; section: "search" | "experience" | "local"; group: string; title: string; why: string; status: Status; found?: string; expected?: string }
@@ -10,6 +11,7 @@ interface Report {
   placesConnected: boolean; placesError?: string;
   rankings: { query: string; position: number | null; top: string[] }[];
   checks: Check[];
+  growth?: GrowthScore;
 }
 interface Hit { id: string; name: string; address: string; category: string | null; website: string | null; rating: number | null; reviews: number }
 
@@ -204,7 +206,10 @@ function ReportView({ r, onReset }: { r: Report; onReset: () => void }) {
   useEffect(() => { fetch("/api/me").then(x => x.json()).then(j => setLoggedIn(!!j.loggedIn)).catch(() => setLoggedIn(false)); }, []);
   const total = SECTIONS.reduce((a, s) => a + r.scores[s.key].got, 0);
   const max = SECTIONS.reduce((a, s) => a + r.scores[s.key].max, 0);
-  const pct = max ? Math.round((total / max) * 100) : 0;
+  const g = r.growth;
+  const pct = g?.overall ?? (max ? Math.round((total / max) * 100) : 0);
+  const src = typeof window === "undefined" ? "web" : (new URLSearchParams(location.search).get("src") ?? sessionStorage.getItem("lokly_src") ?? "web");
+  const startUrl = `/start?plan=local&name=${encodeURIComponent(r.businessName)}&website=${encodeURIComponent(r.url ?? "")}&place=${encodeURIComponent(r.placeId ?? "")}&src=${src}`;
   const host = r.url ? new URL(r.url).hostname : "No website";
 
   return (
@@ -215,7 +220,7 @@ function ReportView({ r, onReset }: { r: Report; onReset: () => void }) {
           <h2>{r.businessName}</h2>
           <p className="muted">{r.address ? r.address + " · " : ""}{failed.length} issues found</p>
         </div>
-        <div className={`dial ${tone(total, max)}`}><b>{pct}</b><span>/100</span></div>
+        <div className={`dial ${g?.overall != null ? tone(g.overall, 100) : tone(total, max)}`}><b>{pct}</b><span>/100</span>{g?.overall != null && <small>Local Growth Score</small>}</div>
       </div>
 
       {(r as any).manual && (r as any).manual.hasGoogle !== "yes" && !r.placeId && (
@@ -225,16 +230,34 @@ function ReportView({ r, onReset }: { r: Report; onReset: () => void }) {
         <div className="fixcta">
           <div><b>We'll fix {failed.length ? `all ${failed.length} issues` : "your profile"} for $25 a month.</b>
             <p className="small">Review replies, weekly posts and offers, fresh photos, and a monthly report. Month to month, cancel anytime. Free NFC review card included.</p></div>
-          <a className="btn lime" href={`/start?plan=local&name=${encodeURIComponent(r.businessName)}&website=${encodeURIComponent(r.url ?? "")}&place=${encodeURIComponent(r.placeId ?? "")}&src=${(new URLSearchParams(location.search).get("src") ?? (typeof sessionStorage !== "undefined" && sessionStorage.getItem("lokly_src")) ?? "web")}`}>Start for $25/mo</a>
+          <a className="btn lime" href={startUrl}>Start for $25/mo</a>
         </div>
       ) : <p className="upsell">Want us to fix these for you? Google management starts at $25/mo. <a href="#plan">See plans</a></p>}
 
-      <div className="scores">
+      {g && (
+        <div className="scores growth">
+          {(Object.keys(PILLAR_LABEL) as Pillar[]).map(k => {
+            const v = g.pillars[k];
+            return <div key={k} className="score"><b className={v == null ? "muted" : tone(v, 100)}>{v ?? "—"}</b><span>{PILLAR_LABEL[k]}</span></div>;
+          })}
+        </div>
+      )}
+
+      {g && g.reasons.length > 0 && (
+        <div className="card losing">
+          <p className="eyebrow">You're losing customers because</p>
+          <ul>{g.reasons.map((x, i) => <li key={i}><i aria-hidden="true">●</i><span>{x.text}<small>{PILLAR_LABEL[x.pillar]}</small></span></li>)}</ul>
+          <a className="btn lime" href={startUrl}>Fix my business</a>
+          {g.pillars.ai != null && <p className="tiny muted">AI search is a readiness score: whether ChatGPT, Claude, Perplexity and Gemini can read and trust your business info. It isn't a count of how often they recommend you.</p>}
+        </div>
+      )}
+
+      {!g && <div className="scores">
         {SECTIONS.map(s => {
           const sc = r.scores[s.key];
           return <a key={s.key} href={`#${s.key}`} className="score"><b className={tone(sc.got, sc.max)}>{sc.max ? `${sc.got}/${sc.max}` : "—"}</b><span>{s.label}</span></a>;
         })}
-      </div>
+      </div>}
 
       {r.rankings.length > 0 && (
         <div className="card">
