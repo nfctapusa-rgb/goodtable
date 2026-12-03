@@ -37,6 +37,19 @@ export async function POST(req: Request) {
       await sql`UPDATE features SET status = 'posted' WHERE id = ${ft.id}`;
       await publishHouse(row.id);
     }
+    if (action === "batch") {
+      // posts: JSON [{caption, head, sub, bg, when, platforms?}]
+      const list = JSON.parse(String(f.get("posts") ?? "[]")) as any[];
+      let n = 0;
+      for (const x of list.slice(0, 40)) {
+        const at = new Date(x.when);
+        if (!x.caption || isNaN(+at)) continue;
+        const [row] = await sql`INSERT INTO house_posts (kind, caption, image, platforms, scheduled_for, week)
+          VALUES (${`Photo ${Date.now()}-${n}`}, ${String(x.caption).slice(0, 2200)}, ${imageUrl(String(x.head).slice(0, 90), String(x.sub ?? "lokly.pro").slice(0, 90), x.bg || undefined)}, ${x.platforms ?? ["instagram", "facebook"]}, ${at.toISOString()}, -1) RETURNING id` as any[];
+        await publishHouse(row.id); n++;
+      }
+      back.searchParams.set("count", String(n));
+    }
     if (action === "reject_feature" && id) await sql`UPDATE features SET status = 'rejected' WHERE id = ${id}`;
     if (action === "skip" && id) await sql`UPDATE house_posts SET status = 'skipped' WHERE id = ${id} AND status <> 'scheduled'`;
     if (action === "custom") {
