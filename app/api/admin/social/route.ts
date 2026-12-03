@@ -34,10 +34,21 @@ export async function POST(req: Request) {
       const head = String(f.get("head") ?? "").trim().slice(0, 90) || "Free Google report";
       const platforms = HOUSE_NETWORKS.filter(n => f.get(`p_${n}`));
       const [row] = await sql`INSERT INTO house_posts (kind, caption, image, platforms, scheduled_for, week)
-        VALUES (${`Custom ${Date.now()}`}, ${caption}, ${imageUrl(head, String(f.get("sub") ?? "").slice(0, 90) || "lokly.pro")}, ${platforms.length ? platforms : HOUSE_NETWORKS}, ${at.toISOString()}, -1) RETURNING id` as any[];
+        VALUES (${`Custom ${Date.now()}`}, ${caption}, ${imageUrl(head, String(f.get("sub") ?? "").slice(0, 90) || "lokly.pro", f.get("bg") ? String(f.get("bg")) : undefined)}, ${platforms.length ? platforms : HOUSE_NETWORKS}, ${at.toISOString()}, -1) RETURNING id` as any[];
       await publishHouse(row.id);
     }
     back.searchParams.set("ok", action);
   } catch (e) { back.searchParams.set("err", (e as Error).message.slice(0, 200)); }
   return NextResponse.redirect(back, 303);
+}
+
+// Same actions from a link (for running admin tasks remotely). Requires the admin key.
+export async function GET(req: Request) {
+  const u = new URL(req.url);
+  if (!process.env.ADMIN_KEY || u.searchParams.get("key") !== process.env.ADMIN_KEY || !u.searchParams.get("action")) return new NextResponse("Not found", { status: 404 });
+  const fd = new FormData();
+  for (const [k, v] of u.searchParams) fd.set(k, v);
+  const r = await POST(new Request(req.url, { method: "POST", body: fd }));
+  const loc = r.headers.get("location") ?? "";
+  return NextResponse.json({ ok: !/[?&]err=/.test(loc), result: decodeURIComponent(loc.split("?")[1] ?? "") });
 }
