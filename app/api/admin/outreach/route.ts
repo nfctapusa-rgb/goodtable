@@ -52,3 +52,13 @@ export async function POST(req: Request) {
   } catch (e) { back.searchParams.set("msg", (e as Error).message); }
   return NextResponse.redirect(back, 303);
 }
+
+// Remote run from a link: ?key=...&action=start|send. Returns JSON.
+export async function GET(req: Request) {
+  const u = new URL(req.url);
+  if (!process.env.ADMIN_KEY || u.searchParams.get("key") !== process.env.ADMIN_KEY || !["start", "send"].includes(u.searchParams.get("action") ?? "")) return new NextResponse("Not found", { status: 404 });
+  const fd = new FormData();
+  for (const [k, v] of u.searchParams) fd.set(k, v);
+  const r = await POST(new Request(req.url, { method: "POST", body: fd }));
+  return NextResponse.json({ result: decodeURIComponent(r.headers.get("location")?.split("?")[1] ?? "") });
+}
