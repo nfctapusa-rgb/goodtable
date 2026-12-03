@@ -9,6 +9,9 @@ export async function POST(req: Request) {
   const s = (k: string, n = 120) => String(f.get(k) ?? "").trim().slice(0, n);
   const name = s("name", 80), email = s("email", 120).toLowerCase();
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return NextResponse.redirect(new URL("/menu?err=1", req.url), 303);
+  // Bots: random mixed-case names, links or promo spam in the name. Pretend success, save nothing.
+  const botName = (/^[A-Za-z]{12,}$/.test(name) && /[a-z][A-Z]/.test(name)) || /https?:|www\.|\.com\b|promo|bonus|\$\s?\d/i.test(name);
+  if (botName || String(f.get("company") ?? "")) return NextResponse.redirect(new URL("/menu?sent=1", req.url), 303);
   const sql = await db();
   let slug = slugify(`${name} ${s("city", 40)}`.trim());
   for (let i = 0; i < 5; i++) { const [x] = await sql`SELECT 1 FROM menus WHERE slug = ${slug}` as any[]; if (!x) break; slug = `${slugify(name)}-${Math.random().toString(36).slice(2, 6)}`; }

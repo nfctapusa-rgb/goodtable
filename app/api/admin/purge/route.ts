@@ -38,5 +38,10 @@ async function run(f: FormData) {
       }
     }
   }
+  if (f.get("bots") === "1") {
+    const m = await sql`DELETE FROM menus WHERE (name ~ '^[A-Za-z]{12,}$' AND name ~ '[a-z][A-Z]') OR name ~* '(https?:|www\.|promo|bonus|\$[0-9])' RETURNING name` as any[];
+    out.menus = m.map((x: any) => x.name);
+    await sql`DELETE FROM leads WHERE kind = 'menu' AND ((business_name ~ '^[A-Za-z]{12,}$' AND business_name ~ '[a-z][A-Z]') OR business_name ~* '(https?:|www\.|promo|bonus|\$[0-9])')`.catch(() => null);
+  }
   return NextResponse.json(out);
 }
