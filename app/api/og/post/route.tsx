@@ -9,11 +9,12 @@ export async function GET(req: Request) {
   const head = (p.get("h") ?? "Is your shop invisible on Google?").slice(0, 90);
   const sub = (p.get("s") ?? "Free report in 60 seconds").slice(0, 90);
   const bg = (p.get("bg") ?? "").replace(/[^a-z0-9-]/g, "");
+  const fid = (p.get("fid") ?? "").replace(/\D/g, "");
   const cta = (p.get("c") ?? "Free report at lokly.pro").slice(0, 40);
-  if (bg) {
+  if (bg || fid) {
     return new ImageResponse(
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "sans-serif", color: "#fff" }}>
-        <img src={`${u.origin}/stock/${bg}.jpg`} width={1080} height={1350} style={{ position: "absolute", inset: 0, objectFit: "cover" }} />
+        <img src={fid ? `${u.origin}/api/featured/img/${fid}` : `${u.origin}/stock/${bg}.jpg`} width={1080} height={1350} style={{ position: "absolute", inset: 0, objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", background: "linear-gradient(180deg, rgba(10,18,30,0.15) 0%, rgba(10,18,30,0.05) 35%, rgba(10,18,30,0.88) 72%, rgba(10,18,30,0.96) 100%)" }} />
         <div style={{ position: "absolute", top: 60, left: 64, display: "flex", alignItems: "center", background: "rgba(255,255,255,0.94)", color: "#142133", padding: "14px 26px 14px 18px", borderRadius: 40, fontSize: 40, fontWeight: 800 }}>
           <svg width="34" height="44" viewBox="0 0 24 32" style={{ marginRight: 12 }}><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z" fill="#E30A23" /><circle cx="12" cy="11.5" r="4.6" fill="#fff" /></svg>Lokly

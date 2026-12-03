@@ -73,6 +73,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <div><b>Your Lokly Menu{myMenus.length > 1 ? "s" : ""}</b>{myMenus.map(mm => <p key={mm.slug} className="small"><a href={`/m/${mm.slug}`} target="_blank" rel="noreferrer">lokly.pro/m/{mm.slug}</a> · {mm.views} views · {(mm.specials ?? []).length} specials</p>)}</div>
             <div className="dmenu-act"><a className="btn dark sm" href={`/menu/edit/${myMenus[0].edit_token}`}>Edit menu</a><a className="btn ghost sm" href={`/api/buy?item=nfc_menu&qty=10&b=${biz.id}`}>Order NFC menu cards</a></div>
           </div>)}
+        <div className="card dmenu">
+          <div><b>Get featured on Lokly's Instagram</b><p className="small">Send a photo of your shop or work. We share local businesses every week and tag you, free.</p></div>
+          <div className="dmenu-act"><a className="btn dark sm" href="/featured">Send a photo</a></div>
+        </div>
         {upgraded && <p className="ok-note">Thanks! Your upgrade is being set up. We'll text you shortly.</p>}
         {billing === "none" && <p className="ok-note">Billing isn't set up online yet. Text us and we'll take care of it.</p>}
         {biz.status === "past_due" && <p className="err-note">Your last payment didn't go through. Update your card to keep your Google profile managed.</p>}

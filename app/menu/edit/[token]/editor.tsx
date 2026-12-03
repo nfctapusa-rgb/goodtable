@@ -65,6 +65,7 @@ export function Editor({ token, initial, isNew, stats }: { token: string; initia
             </label>
             <a className="btn dark" href={`/api/buy?item=nfc_menu&qty=${tables}&menu=${encodeURIComponent(m.slug)}&ref=menu-${m.slug}`}>Order {tables} card{tables > 1 ? "s" : ""} · ${(tables * 9.99).toFixed(2)}</a>
           </div>
+          <p className="small">Want your restaurant on Lokly's Instagram? <a href="/featured">Send us a photo</a>.</p>
           <ul className="me-deals">
             <li><b>20+ cards:</b> your first month of Google Management free.</li>
             <li><b>First order:</b> 10% off with code <b>LOKLY10</b> at checkout.</li>

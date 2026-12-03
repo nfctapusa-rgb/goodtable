@@ -25,6 +25,19 @@ export async function POST(req: Request) {
       await sql`UPDATE house_posts SET status = 'pending' WHERE id = ${id} AND status = 'error'`;
       await publishHouse(id);
     }
+    if (action === "feature" && id) {
+      const [ft] = await sql`SELECT id, business, instagram, city, story FROM features WHERE id = ${id} AND consent` as any[];
+      if (!ft) throw new Error("Feature not found.");
+      const tag = ft.instagram ? `@${ft.instagram}` : ft.business;
+      const caption = `Local spotlight: ${tag}${ft.city ? ` in ${ft.city}` : ""} 📍\n\n${ft.story ? ft.story + "\n\n" : ""}Go show them some love and leave them a Google review.\n\nWant your business featured? Send us a photo: lokly.pro/featured\n\n#shoplocal #smallbusiness #supportlocal`;
+      const img = `${process.env.NEXT_PUBLIC_SITE_URL || "https://lokly.pro"}/api/og/post?fid=${ft.id}&h=${encodeURIComponent("Local spotlight: " + ft.business)}&s=${encodeURIComponent(ft.city || "Featured on Lokly")}&c=${encodeURIComponent("Get featured: lokly.pro/featured")}`;
+      const when = String(f.get("when") ?? "");
+      const [row] = await sql`INSERT INTO house_posts (kind, caption, image, platforms, scheduled_for, week)
+        VALUES (${`Feature ${ft.id}`}, ${caption}, ${img}, ${["instagram", "facebook"]}, ${(when ? new Date(when) : new Date(Date.now() + 20 * 60e3)).toISOString()}, -1) RETURNING id` as any[];
+      await sql`UPDATE features SET status = 'posted' WHERE id = ${ft.id}`;
+      await publishHouse(row.id);
+    }
+    if (action === "reject_feature" && id) await sql`UPDATE features SET status = 'rejected' WHERE id = ${id}`;
     if (action === "skip" && id) await sql`UPDATE house_posts SET status = 'skipped' WHERE id = ${id} AND status <> 'scheduled'`;
     if (action === "custom") {
       const caption = String(f.get("caption") ?? "").trim().slice(0, 2200);

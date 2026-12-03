@@ -18,6 +18,7 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
   const house = await getHouse();
   const linked = await houseLinked();
   const posts = await sql`SELECT * FROM house_posts WHERE scheduled_for > now() - interval '14 days' AND status <> 'skipped' ORDER BY scheduled_for DESC LIMIT 30` as any[];
+  const feats = await sql`SELECT id, business, email, instagram, city, story, created_at FROM features WHERE status = 'new' ORDER BY created_at DESC LIMIT 20`.catch(() => []) as any[];
   const K = () => key ? <input type="hidden" name="key" value={key} /> : null;
   return (
     <main className="wrap admin">
@@ -34,6 +35,15 @@ export default async function Social({ searchParams }: { searchParams: Promise<{
         <form method="post" action="/api/admin/social" style={{ display: "inline" }}><K /><input type="hidden" name="action" value="autopilot" /><input type="hidden" name="on" value={house.autopilot ? "0" : "1"} /><button className="btn ghost sm" style={{ width: "auto" }}>{house.autopilot ? "Autopilot ON: posts go out automatically (turn off)" : "Autopilot OFF: I approve each post (turn on)"}</button></form>
         <p className="small muted">Instagram must be a Business or Creator account linked to a Facebook Page. Every Monday, 3 posts are drafted that push the free grader (Comment GRADE), at Mon 11am, Wed 6pm and Fri 12pm.</p>
       </div>
+
+      <h2 className="ad-h">Photos sent in to be featured ({feats.length})</h2>
+      {feats.length === 0 ? <p className="muted small">None yet. Businesses send photos at lokly.pro/featured.</p> : feats.map(ft => (
+        <div className="card" key={ft.id} style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <img src={`/api/featured/img/${ft.id}`} alt="" style={{ width: 90, height: 90, objectFit: "cover", borderRadius: 10 }} />
+          <div style={{ flex: 1 }}><b>{ft.business}</b>{ft.city ? ` · ${ft.city}` : ""}{ft.instagram ? ` · @${ft.instagram}` : ""}<p className="small muted">{ft.story ?? ""} {ft.email}</p></div>
+          <form method="post" action="/api/admin/social"><K /><input type="hidden" name="action" value="feature" /><input type="hidden" name="id" value={ft.id} /><button className="btn dark sm">Feature it</button></form>
+          <form method="post" action="/api/admin/social"><K /><input type="hidden" name="action" value="reject_feature" /><input type="hidden" name="id" value={ft.id} /><button className="btn ghost sm">Skip</button></form>
+        </div>))}
 
       <h2 className="ad-h">Post something now</h2>
       <form method="post" action="/api/admin/social" className="card form"><K /><input type="hidden" name="action" value="custom" />
