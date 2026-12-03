@@ -25,6 +25,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     (SELECT count(*)::int FROM taps t WHERE t.business_id = b.id AND t.created_at > now() - interval '30 days') AS taps30,
     (SELECT avg FROM rank_scans r WHERE r.business_id = b.id ORDER BY created_at DESC LIMIT 1) AS rank_avg FROM businesses b
     LEFT JOIN memberships m ON m.business_id = b.id AND m.role = 'owner' LEFT JOIN users u ON u.id = m.user_id ORDER BY b.created_at DESC LIMIT 200` as any[];
+  const menus = await sql`SELECT slug, edit_token, name, email, phone, city, views, created_at FROM menus ORDER BY created_at DESC LIMIT 50`.catch(() => []) as any[];
   const allTasks = await sql`SELECT business_id, key, title, who, done FROM tasks ORDER BY sort` as any[];
   const tasksOf = (id: string) => allTasks.filter(t => t.business_id === id);
   const signups = rows.filter(r => r.kind === "onboarding");
@@ -146,13 +147,22 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       {toolReqs.length > 0 && <section className="ax-sec"><div className="ax-sechead"><h2>Tool requests <span>{toolReqs.length}</span></h2></div>
         <div className="ax-rows">{toolReqs.map(r => <div key={r.id}><b>{r.business_name}</b><span>{r.data?.toolName}</span><small>{when(r.created_at)}</small></div>)}</div></section>}
 
-      <section className="ax-sec"><div className="ax-sechead"><h2>Free reports <span>{reports.length}</span></h2><small>{fromCard} from your card</small></div>
+      <section className="ax-sec" id="reports"><div className="ax-sechead"><h2>Free reports <span>{reports.length}</span></h2><small>{fromCard} from your card</small></div>
         {reports.length === 0 ? <p className="ax-empty">No reports yet.</p> :
         <div className="ax-rows">{reports.slice(0, 30).map(r => (
           <div key={r.id}>
             <b>{r.business_name}</b>
             <span className={`ax-score ${(r.score ?? 0) >= 80 ? "hi" : (r.score ?? 0) >= 60 ? "mid" : "lo"}`}>{r.score ?? "–"}</span>
             <small>{when(r.created_at)} · {String(r.source).replace("card", "business card").replace(":saved", " · saved")}{r.email ? ` · ${r.email}` : ""}</small>
+          </div>))}</div>}
+      </section>
+      <section className="ax-sec" id="menus"><div className="ax-sechead"><h2>Free menus <span>{menus.length}</span></h2></div>
+        {menus.length === 0 ? <p className="ax-empty">No menus yet.</p> :
+        <div className="ax-rows">{menus.map(m => (
+          <div key={m.slug}>
+            <b><a href={`/m/${m.slug}`} target="_blank" rel="noreferrer">{m.name}</a></b>
+            <span className="ax-score">{m.views ?? 0} views</span>
+            <small>{when(m.created_at)} · {m.email}{m.phone ? ` · ${m.phone}` : ""}{m.city ? ` · ${m.city}` : ""} · <a href={`/menu/edit/${m.edit_token}`} target="_blank" rel="noreferrer">edit</a></small>
           </div>))}</div>}
       </section>
       </div>
