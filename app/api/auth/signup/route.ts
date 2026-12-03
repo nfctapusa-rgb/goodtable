@@ -1,3 +1,4 @@
+import { alertOwner } from "@/lib/alert";
 import { NextResponse } from "next/server";
 import { db, dbReady } from "@/lib/db";
 import { hashPassword, createSession, createBusinessFromReport } from "@/lib/auth";
@@ -27,5 +28,6 @@ export async function POST(req: Request) {
   await createSession(u.id);
   await track("register", { attr, userId: u.id, businessId: bizId, meta: { withReport: !!b.report?.checks } });
   await sendTemplate(u.id, "welcome", { businessId: bizId });
+  await alertOwner(`👋 New Lokly sign-up: ${String(b.businessName ?? b.name ?? email)}`, [`${String(b.name ?? "")} · ${email}`, b.businessName ? `Business: ${b.businessName}` : null, "Free account. Reach out today: they're warm right now. Once they pay, their plan turns on by itself."]);
   return NextResponse.json({ ok: true });
 }

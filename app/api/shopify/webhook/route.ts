@@ -1,3 +1,4 @@
+import { alertOwner } from "@/lib/alert";
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { db } from "@/lib/db";
@@ -30,12 +31,17 @@ export async function POST(req: Request) {
       const plan = item.slice(5) as any;
       const fromProp = (li.properties ?? []).find((p: any) => p.name === "_lokly_business")?.value;
       const target = fromProp ?? bizId;
+      await alertOwner(`💰 Paid: ${li.title} ($${li.price}) from ${o.email ?? "a customer"}`, [
+        `Order ${o.name ?? o.id}: ${li.title}, $${li.price}.`, `Customer: ${[o.customer?.first_name, o.customer?.last_name].filter(Boolean).join(" ")} · ${o.email ?? ""} · ${o.phone ?? o.customer?.phone ?? ""}`,
+        target ? "Their Lokly account is upgraded automatically. Start onboarding: connect their Google profile in LeadSnap and add them in admin." : "No Lokly account was linked to this payment. Find them in admin by email (or add them as a client) and set the plan to active.",
+      ]);
       if (target) {
         await setPlan(target, plan, plan === "site" ? "trial" : "active", { customer: `shopify:${o.customer?.id ?? ""}`, trialEnds: plan === "site" ? new Date(Date.now() + 90 * 864e5).toISOString() : null });
         await sql`INSERT INTO payments (id, business_id, amount_cents) VALUES (${`shopify_${o.id}_${li.id}`}, ${target}, ${Math.round(Number(li.price) * 100)}) ON CONFLICT DO NOTHING`.catch(() => null);
       }
       continue;
     }
+    await alertOwner(`🛒 Order: ${li.quantity} × ${li.title} from ${o.email ?? "a customer"}`, [`Order ${o.name ?? o.id}, total $${o.total_price}.`, o.note ? `Note: ${o.note}` : null, "Ship it from Shopify; details are on the order."]);
     const label = item === "nfc" ? `${li.quantity} NFC review card${li.quantity > 1 ? "s" : ""} ordered` : item.startsWith("mailer_") ? `Postcards to ${item.split("_")[1]} homes paid` : `${li.title} paid`;
     if (bizId) await sql`INSERT INTO results (business_id, kind, title, detail) VALUES (${bizId}, ${item.startsWith("mailer") ? "Postcard" : "Order"}, ${label}, ${`Shopify order ${o.name ?? o.id}. We'll text you when it ships.`})`;
     if (attrs.lokly_ref && item.startsWith("mailer_")) await sql`UPDATE leads SET data = data || ${JSON.stringify({ status: "paid", shopifyOrder: o.name ?? String(o.id) })}::jsonb WHERE id = ${Number(attrs.lokly_ref)} AND kind = 'mailer'`;
