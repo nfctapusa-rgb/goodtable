@@ -46,7 +46,21 @@ const LIB: { kind: string; head: string; sub: string; caption: string }[] = [
   { kind: "Proof", head: "No website? You're losing orders", sub: "Customers can't buy what they can't find", caption: "If people can't order or book online, they go to the shop down the street that lets them.\n\nComment GRADE and we'll show you what your customers see.\n\n#smallbusinessla #websitedesign #onlineordering #shoplocal" },
 ];
 
-export const imageUrl = (head: string, sub: string) => `${SITE()}/api/og/post?h=${encodeURIComponent(head)}&s=${encodeURIComponent(sub)}`;
+// Stock photos in /public/stock, matched to the post's topic. Add a file there and a rule here to use more.
+const PHOTOS: [RegExp, string[]][] = [
+  [/menu|restaurant|food|table|caf[eé]|taco|pizza|bar\b/i, ["restaurant-table"]],
+  [/barber|salon|haircut/i, ["barber-pole"]],
+  [/jewel|ring|gold/i, ["jewelry-gold", "jewelry-rings"]],
+  [/google|search|profile|rank|map|AI|ChatGPT|SEO|review/i, ["google-phone"]],
+  [/invisible|losing|calls? down|stress|missing|behind|beating/i, ["stressed-owner"]],
+];
+const ALL = ["google-phone", "restaurant-table", "barber-pole", "jewelry-gold", "stressed-owner", "jewelry-rings"];
+export function pickPhoto(text: string) {
+  for (const [re, list] of PHOTOS) if (re.test(text)) return list[Math.floor(Math.random() * list.length)];
+  return ALL[Math.floor(Math.random() * ALL.length)];
+}
+export const imageUrl = (head: string, sub: string, bg: string | null = pickPhoto(`${head} ${sub}`)) =>
+  `${SITE()}/api/og/post?h=${encodeURIComponent(head)}&s=${encodeURIComponent(sub)}${bg ? `&bg=${bg}` : ""}`;
 
 function slotUtc(dayAfterMonday: number, hourLA: number) {
   const now = new Date();
