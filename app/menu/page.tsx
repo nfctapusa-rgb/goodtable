@@ -27,7 +27,7 @@ export default async function MenuLanding({ searchParams }: { searchParams: Prom
       <section className="wrap sc-group"><h2 className="sh-h2">Live in 5 minutes.</h2>
         <div className="sc-feats">
           <div className="card sc-feat"><h3>1. Sign up free</h3><p>Name, city and email. Your page goes live instantly.</p></div>
-          <div className="card sc-feat"><h3>2. Add your menu</h3><p>Sections, items, prices and photos, plus your logo and banner, right from your phone.</p></div>
+          <div className="card sc-feat"><h3>2. Snap your menu</h3><p>Take a photo of your paper menu and we type in every item and price for you. Add your logo, banner and photos from your phone.</p></div>
           <div className="card sc-feat"><h3>3. Share it</h3><p>Print the QR code, add it to Instagram and Google, or put it on a tap-to-open NFC card.</p></div>
         </div>
         <p style={{ marginTop: 24 }}><a href="/menus">Browse menus near you</a></p>

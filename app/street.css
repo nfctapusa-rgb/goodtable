@@ -511,3 +511,5 @@ body:has(.mn) .nav,body:has(.mn) .foot,body:has(.me) .foot{display:none}
 .ft-photo{display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:#fafafa}
 .ft-photo img{width:100%;height:100%;object-fit:cover}.ft-photo span{font-weight:700;color:#667}
 .ft-consent{display:flex!important;gap:8px;align-items:flex-start;font-size:13px;font-weight:400}.ft-consent input{width:auto;margin-top:3px}
+
+.me-scan{border:2px solid #E30A23;background:#fff7f7}.me-scan label.btn{display:inline-flex;cursor:pointer}.is-busy{opacity:.7}

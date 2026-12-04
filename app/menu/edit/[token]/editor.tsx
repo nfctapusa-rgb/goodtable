@@ -19,6 +19,20 @@ export function Editor({ token, initial, isNew, stats }: { token: string; initia
   const [tables, setTables] = useState(10);
   const [state, setState] = useState<"" | "saving" | "saved" | string>(isNew ? "new" : "");
   const set = (k: string, v: any) => { setM((x: any) => ({ ...x, [k]: v })); setState(""); };
+  const [scan, setScan] = useState<"" | "busy" | string>("");
+  async function scanPhotos(files: FileList | null) {
+    if (!files?.length) return;
+    setScan("busy");
+    try {
+      const images = await Promise.all([...files].slice(0, 6).map(f => shrink(f, 1800, 0.85)));
+      const r = await fetch("/api/menu/scan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, images }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? "Couldn't read the menu.");
+      setM((x: any) => ({ ...x, data: { ...x.data, sections: [...(x.data.sections ?? []), ...j.sections], hours: x.data.hours || j.hours || "" } }));
+      const n = j.sections.reduce((a: number, s: any) => a + s.items.length, 0);
+      setScan(`Added ${n} items in ${j.sections.length} sections. Check prices, then tap Save.`); setState("");
+    } catch (e: any) { setScan(e.message); }
+  }
   const setD = (k: string, v: any) => { setM((x: any) => ({ ...x, data: { ...x.data, [k]: v } })); setState(""); };
   const secs: Sec[] = m.data.sections;
   const upd = (fn: (s: Sec[]) => void) => { const c = structuredClone(secs); fn(c); setD("sections", c); };
@@ -98,6 +112,14 @@ export function Editor({ token, initial, isNew, stats }: { token: string; initia
             <button className="me-x" onClick={() => setD("specials", m.data.specials.filter((_: any, j: number) => j !== i))}>Remove</button>
           </div>))}
         <button className="btn ghost sm" onClick={() => setD("specials", [...m.data.specials, { title: "", when: "", desc: "" }])}>+ Add a special or event</button>
+      </section>
+
+      <section className="me-card me-scan">
+        <h2>📷 Snap your menu</h2>
+        <p className="muted small">Take a photo of each page of your paper menu. We'll type in every item and price for you in about 30 seconds.</p>
+        <label className={`btn dark ${scan === "busy" ? "is-busy" : ""}`}>{scan === "busy" ? "Reading your menu…" : "Take or choose photos"}
+          <input type="file" accept="image/*" multiple hidden disabled={scan === "busy"} onChange={e => { scanPhotos(e.target.files); e.target.value = ""; }} /></label>
+        {scan && scan !== "busy" && <p className="small" role="status">{scan}</p>}
       </section>
 
       <section className="me-card"><h2>Menu</h2>
