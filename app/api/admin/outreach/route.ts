@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) throw new Error("Enter the email to send the test to.");
       const pid = Number(f.get("pid") ?? 0);
       const [p] = pid ? await sql`SELECT * FROM prospects WHERE id = ${pid}` as any[] : [null];
-      const sample = p ?? { id: 0, business_name: "Main St. Cuts", contact_name: "Alex Rivera", city: "Downtown LA", category: "barbershop", website: "mainstcuts.com" };
+      const sample = p ?? { id: 0, business_name: String(f.get("name") || "Main St. Cuts"), contact_name: String(f.get("contact") || "Alex Rivera"), city: String(f.get("city") || "Downtown LA"), category: String(f.get("category") || "barbershop"), website: String(f.get("website") || "mainstcuts.com"), place_id: f.get("place") ? String(f.get("place")) : null };
       const m = renderEmail(sample, step, await getTemplates());
       await sendEmail(to, `[TEST] ${m.subject}`, m.html, {});
       back.searchParams.set("msg", `Test of email ${step + 1}${p ? ` (as ${p.business_name})` : ""} sent to ${to}. Check your inbox and spam folder.`);
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
 // Remote run from a link: ?key=...&action=start|send. Returns JSON.
 export async function GET(req: Request) {
   const u = new URL(req.url);
-  if (!process.env.ADMIN_KEY || u.searchParams.get("key") !== process.env.ADMIN_KEY || !["start", "send"].includes(u.searchParams.get("action") ?? "")) return new NextResponse("Not found", { status: 404 });
+  if (!process.env.ADMIN_KEY || u.searchParams.get("key") !== process.env.ADMIN_KEY || !["start", "send", "test"].includes(u.searchParams.get("action") ?? "")) return new NextResponse("Not found", { status: 404 });
   const fd = new FormData();
   for (const [k, v] of u.searchParams) fd.set(k, v);
   const r = await POST(new Request(req.url, { method: "POST", body: fd }));
