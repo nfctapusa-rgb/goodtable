@@ -47,7 +47,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ place: s
     hasSite
       ? `<section class="slide"><div class="in"><p class="eyebrow">We checked ${esc(site!.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</p><h2>What we found on your website</h2>
         <ul class="checks">${findings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-        <p class="lead">${audit?.platform && audit.platform !== "custom" && audit.platform !== "unknown" ? `It's built on ${esc(audit.platform)}. ` : ""}If you're paying monthly for a site that looks like this, you're paying for a website that isn't working for you.</p></div></section>`
+        <p class="lead">${audit?.platform && audit.platform !== "custom" && audit.platform !== "unknown" ? `It's built on ${esc(audit.platform)}. ` : ""}${audit?.findings.length ? "If you're paying monthly for a site like this, it isn't working as hard as it should for you." : "A good base. We'd make it work harder for you on Google every month."}</p></div></section>`
       : `<section class="slide"><div class="in"><p class="eyebrow">Your website</p><h2>Google doesn't show a website for you.</h2>
         <p class="lead">When people find ${esc(name)} on Google there's nowhere to click for your ${food ? "menu, hours or online ordering" : "services, prices or booking"}. A website gives Google more to rank you on and gives customers a reason to choose you.</p></div></section>`,
     `<section class="slide"><div class="in"><p class="eyebrow">Month one</p><h2>What we do</h2><ul class="checks">
