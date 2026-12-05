@@ -1,3 +1,4 @@
+export const maxDuration = 120;
 import { NextResponse } from "next/server";
 import { runOutreach } from "@/lib/outreach";
 

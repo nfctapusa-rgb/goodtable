@@ -1,3 +1,4 @@
+export const maxDuration = 120;
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { importCsv, startSequence, suppress, runOutreach, getTemplates, saveTemplate, renderEmail, aiDraft, STEPS } from "@/lib/outreach";
