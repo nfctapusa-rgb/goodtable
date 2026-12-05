@@ -107,7 +107,10 @@ export async function runOutreach() {
     AND NOT EXISTS (SELECT 1 FROM suppressions s WHERE s.email = p.email) ORDER BY p.next_send_at LIMIT ${room}` as any[];
   let sent = 0, failed = 0;
   const tpls = await getTemplates().catch(() => STEPS.map(() => null) as Tpl[]);
+  // Never cold-email platforms or corporate chains that show up as a shop's contact (Booksy, Monro, etc.).
+  const BAD = /@(booksy|vagaro|squareup|wix|godaddy|monro|yelp|google|facebook|shopify|styleseat|example)\.|\.site$|^(ir|investor|investors|press|media|legal|privacy|abuse|noreply|no-reply)@/i;
   for (const p of due) {
+    if (BAD.test(p.email ?? "")) { await sql`UPDATE prospects SET status = 'skipped', next_send_at = NULL WHERE id = ${p.id}`; continue; }
     if (sent + failed > 0) await new Promise(r => setTimeout(r, 700)); // Resend allows ~2 sends/sec
     const m = renderEmail(p, p.step, tpls);
     try {
