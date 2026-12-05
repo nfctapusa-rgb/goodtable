@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { runProspector, queueProspected } from "@/lib/prospector";
+import { runProspector, queueProspected, rescanCalls } from "@/lib/prospector";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -13,6 +13,7 @@ export async function GET(req: Request) {
     || process.env.VERCEL_ENV === "preview";
   if (!ok) return new NextResponse("Unauthorized", { status: 401 });
   if (u.searchParams.get("queue") === "1" && process.env.VERCEL_ENV !== "preview") return NextResponse.json({ queued: (await queueProspected()).length });
+  if (u.searchParams.get("rescan") === "1") return NextResponse.json(await rescanCalls());
   const n = Math.min(Math.max(Number(u.searchParams.get("n") ?? process.env.PROSPECTOR_QUERIES ?? 3), 1), 6);
   return NextResponse.json(await runProspector(n));
 }

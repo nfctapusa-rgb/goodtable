@@ -59,6 +59,12 @@ export async function findEmail(site: string): Promise<string | null> {
   const host = base.hostname.replace(/^www\./, "");
   const found = new Set<string>();
   const scan = (h: string) => {
+    // Cloudflare-protected emails: data-cfemail="hex"
+    for (const m of h.matchAll(/data-cfemail=["']([0-9a-f]+)["']/gi)) {
+      const hex = m[1]; const k = parseInt(hex.slice(0, 2), 16); let e = "";
+      for (let i = 2; i < hex.length; i += 2) e += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16) ^ k);
+      h += " " + e;
+    }
     for (const m of h.replace(/&#64;|\[at\]|\(at\)/gi, "@").matchAll(EMAIL_RE)) {
       const e = m[0].toLowerCase().replace(/^mailto:/, "").replace(/[.,;]+$/, "");
       if (!BAD_EMAIL.test(e) && e.length < 80) found.add(e);
@@ -68,7 +74,7 @@ export async function findEmail(site: string): Promise<string | null> {
   scan(home);
   if (!found.size) {
     const links = [...home.matchAll(/href=["']([^"']*(contact|about)[^"']*)["']/gi)].map(m => m[1]).slice(0, 2);
-    const tries = links.length ? links : ["/contact", "/contact-us"];
+    const tries = [...new Set([...links, "/contact", "/contact-us", "/about", "/about-us", "/pages/contact", "/contact.html"])].slice(0, 6);
     for (const l of tries) { try { scan(await fetchText(new URL(l, base).toString())); } catch {} if (found.size) break; }
   }
   const list = [...found];
@@ -134,4 +140,28 @@ export async function runProspector(queries = 2, perQuery = 20) {
 export async function queueProspected() {
   const sql = await db();
   return sql`UPDATE prospects SET status = 'queued', next_send_at = now() WHERE status = 'new' AND source = 'auto-prospector' RETURNING id`;
+}
+
+// Second pass over the phone-only call list: look harder for an email (contact/about pages, Cloudflare-hidden
+// addresses). Anyone found moves into the email sequence; the rest stay on the call list.
+export async function rescanCalls(limit = 60) {
+  const sql = await db();
+  await sql`ALTER TABLE prospect_calls ADD COLUMN IF NOT EXISTS rescanned_at timestamptz`;
+  const rows = await sql`SELECT * FROM prospect_calls WHERE website IS NOT NULL AND rescanned_at IS NULL ORDER BY place_id LIMIT ${limit}` as any[];
+  const found: any[] = [];
+  for (let i = 0; i < rows.length; i += 6) {
+    await Promise.all(rows.slice(i, i + 6).map(async r => {
+      const email = await findEmail(r.website).catch(() => null);
+      await sql`UPDATE prospect_calls SET rescanned_at = now() WHERE place_id = ${r.place_id}`;
+      if (!email) return;
+      const [sup] = await sql`SELECT 1 FROM suppressions WHERE email = ${email}`.catch(() => []) as any[];
+      if (sup) return;
+      const ins = await sql`INSERT INTO prospects (business_name, email, phone, website, city, category, source, place_id, reviews, rating, notes, status, next_send_at)
+        VALUES (${r.business_name}, ${email}, ${r.phone}, ${r.website}, ${r.city}, ${r.category}, 'call-list-rescan', ${r.place_id}, ${r.reviews ?? 0}, ${r.rating ?? null}, ${r.reason}, 'queued', now())
+        ON CONFLICT (email) DO NOTHING RETURNING id` as any[];
+      if (ins.length) found.push({ name: r.business_name, email });
+    }));
+  }
+  const [{ left }] = await sql`SELECT count(*)::int left FROM prospect_calls WHERE website IS NOT NULL AND rescanned_at IS NULL` as any[];
+  return { checked: rows.length, found, left };
 }
