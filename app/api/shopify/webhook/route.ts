@@ -41,6 +41,17 @@ export async function POST(req: Request) {
       }
       continue;
     }
+    if (item === "launch") {
+      const ref = (li.properties ?? []).find((p: any) => p.name === "_lokly_ref")?.value ?? "";
+      const place = String(ref).replace(/^(launch|grader)-/, "");
+      await alertOwner(`🎉 Holiday Launch sold ($89) to ${o.email ?? "a customer"}`, [
+        `Order ${o.name ?? o.id}. Customer: ${[o.customer?.first_name, o.customer?.last_name].filter(Boolean).join(" ")} · ${o.email ?? ""} · ${o.phone ?? o.customer?.phone ?? ""}`,
+        place ? `Their presentation: https://lokly.pro/launch/${encodeURIComponent(place)}` : null,
+        "Next: text them within the hour, get Google profile access (LeadSnap) and their website login, then start the build/refresh.",
+      ]);
+      if (o.email) await sql`UPDATE prospects SET customer_at = now(), status = 'customer', next_send_at = NULL WHERE email = ${String(o.email).toLowerCase()}`.catch(() => null);
+      continue;
+    }
     await alertOwner(`🛒 Order: ${li.quantity} × ${li.title} from ${o.email ?? "a customer"}`, [`Order ${o.name ?? o.id}, total $${o.total_price}.`, o.note ? `Note: ${o.note}` : null, "Ship it from Shopify; details are on the order."]);
     const label = item === "nfc" ? `${li.quantity} NFC review card${li.quantity > 1 ? "s" : ""} ordered` : item.startsWith("mailer_") ? `Postcards to ${item.split("_")[1]} homes paid` : `${li.title} paid`;
     if (bizId) await sql`INSERT INTO results (business_id, kind, title, detail) VALUES (${bizId}, ${item.startsWith("mailer") ? "Postcard" : "Order"}, ${label}, ${`Shopify order ${o.name ?? o.id}. We'll text you when it ships.`})`;
