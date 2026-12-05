@@ -108,6 +108,7 @@ export async function runOutreach() {
   let sent = 0, failed = 0;
   const tpls = await getTemplates().catch(() => STEPS.map(() => null) as Tpl[]);
   for (const p of due) {
+    if (sent + failed > 0) await new Promise(r => setTimeout(r, 700)); // Resend allows ~2 sends/sec
     const m = renderEmail(p, p.step, tpls);
     try {
       const j: any = await sendEmail(p.email, m.subject, m.html, {});
