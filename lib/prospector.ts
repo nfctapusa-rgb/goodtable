@@ -1,6 +1,7 @@
 // Auto-prospector: finds local businesses with weak Google profiles, pulls a contact email from
 // their website, and adds them to the outreach list. Businesses without a findable email go to a call list.
 // New prospects are only queued for email when PROSPECTOR_AUTOQUEUE=1 (so the first batch can be reviewed).
+import { auditSite } from "./siteaudit";
 import { db } from "./db";
 import { searchPlaces, type Place } from "./places";
 
@@ -89,13 +90,21 @@ export async function runProspector(queries = 2, perQuery = 20) {
     try { places = await searchPlaces(q, perQuery); } catch (e) { results.push({ q, error: (e as Error).message }); continue; }
     let emails = 0, calls = 0;
     const added: any[] = [];
-    const weak = places.filter(p => weakness(p) && p.id && p.displayName?.text);
+    // Candidates: weak Google profiles, plus any business with a website (checked below for an outdated site).
+    const cand = places.filter(p => p.id && p.displayName?.text && (weakness(p) || (p.websiteUri && (p.userRatingCount ?? 0) <= 1500)));
     const mails = new Map<string, string | null>();
-    for (let i = 0; i < weak.length; i += 6) {
-      await Promise.all(weak.slice(i, i + 6).map(async p => mails.set(p.id, p.websiteUri ? await findEmail(p.websiteUri) : null)));
+    const old = new Map<string, string>();
+    for (let i = 0; i < cand.length; i += 6) {
+      await Promise.all(cand.slice(i, i + 6).map(async p => {
+        if (!p.websiteUri) { mails.set(p.id, null); return; }
+        const [em, a] = await Promise.all([findEmail(p.websiteUri), auditSite(p.websiteUri).catch(() => null)]);
+        mails.set(p.id, em);
+        if (a?.outdated) old.set(p.id, `outdated website (${a.findings.length} issues)`);
+      }));
     }
+    const weak = cand.filter(p => weakness(p) || old.has(p.id));
     for (const p of weak) {
-      const why = weakness(p)!;
+      const why = [old.get(p.id), weakness(p)].filter(Boolean).join(", ");
       const name = p.displayName!.text;
       const cityName = city.replace(/ [A-Z]{2}$/, "");
       const email = mails.get(p.id) ?? null;

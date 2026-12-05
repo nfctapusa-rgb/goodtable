@@ -24,7 +24,8 @@ export const STEPS = [
         `I ran into ${esc(p.business_name)}${p.city ? ` while looking at ${esc(p.category ?? "local businesses")} in ${esc(p.city)}` : ""} and wanted to send you something free.`,
         `Lokly checks how you show up on Google: your profile, reviews, photos, website and where you rank against the shops near you. It takes about a minute and you don't need to sign up.`,
         `<a href="${goUrl(p.id)}">See ${esc(p.business_name)}'s free Google report</a>`,
-        `If your website is getting old, we also have a simple deal: $89 for the first month, we refresh the site you already have (or build a new one) and fix your Google profile. After that it's $25 a month and we keep both updated.`,
+        ...(p.website && p.place_id ? [`I also looked at your website. If it's due for a refresh, we have a simple deal: $89 for the first month, we update the site you already have and fix your Google profile, then $25 a month to keep both current. <a href="${SITE()}/launch/${encodeURIComponent(p.place_id)}">Here's exactly what we'd do for ${esc(p.business_name)}</a>.`]
+          : [`If your website is getting old, we also have a simple deal: $89 for the first month, we refresh the site you already have (or build a new one) and fix your Google profile. After that it's $25 a month and we keep both updated.`]),
         `If anything looks off, I'm happy to walk you through it. Just reply.`] }) },
   { gapDays: 3, build: (p: any) => ({
       subject: `Re: Quick Google check for ${p.business_name}`,
