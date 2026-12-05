@@ -141,7 +141,7 @@ async function runHoliday(sql: any, room: number) {
   await sql`ALTER TABLE prospects ADD COLUMN IF NOT EXISTS holiday_at timestamptz`;
   const BAD = /@(booksy|vagaro|squareup|wix|godaddy|monro|yelp|google|facebook|shopify|styleseat|example)\.|\.site$|^(ir|investor|investors|press|media|legal|privacy|abuse|noreply|no-reply)@/i;
   const due = await sql`SELECT p.* FROM prospects p WHERE p.status IN ('emailed', 'finished') AND p.holiday_at IS NULL
-    AND (p.last_sent_at IS NULL OR p.last_sent_at < now() - interval '3 days') AND p.created_at < now() - interval '1 day'
+    AND (p.last_sent_at IS NULL OR p.last_sent_at < now() - interval '3 days') AND p.created_at < now() - interval '1 day' AND p.replied_at IS NULL AND p.customer_at IS NULL
     AND NOT EXISTS (SELECT 1 FROM suppressions s WHERE s.email = p.email) ORDER BY p.last_sent_at NULLS FIRST LIMIT ${room}` as any[];
   let sent = 0;
   for (const p of due) {
