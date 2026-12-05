@@ -35,6 +35,9 @@ export default function Home() {
     <>
       <section className="sh-hero">
         <div className="wrap">
+          <a href="/launch" style={{ display: "inline-block", marginBottom: 18, padding: "10px 16px", borderRadius: 999, background: "#E8C15A", color: "#221E1C", fontWeight: 700, textDecoration: "none" }}>
+            Holiday deal until Jan 1: free website build or refresh + Google setup, $89. Then $25/mo. See yours
+          </a>
           <h1 className="sh-title">Get found by the people on your block.</h1>
           <p className="sh-lead">Lokly builds your website, runs your Google Business Profile every week, and answers every review. Local shops across the US, all done for you. No call center, no long contract.</p>
           <SearchHero cta="Check my business" />
