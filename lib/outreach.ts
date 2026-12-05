@@ -24,12 +24,14 @@ export const STEPS = [
         `I ran into ${esc(p.business_name)}${p.city ? ` while looking at ${esc(p.category ?? "local businesses")} in ${esc(p.city)}` : ""} and wanted to send you something free.`,
         `Lokly checks how you show up on Google: your profile, reviews, photos, website and where you rank against the shops near you. It takes about a minute and you don't need to sign up.`,
         `<a href="${goUrl(p.id)}">See ${esc(p.business_name)}'s free Google report</a>`,
+        `If your website is getting old, we also have a simple deal: $89 for the first month, we refresh the site you already have (or build a new one) and fix your Google profile. After that it's $25 a month and we keep both updated.`,
         `If anything looks off, I'm happy to walk you through it. Just reply.`] }) },
   { gapDays: 3, build: (p: any) => ({
       subject: `Re: Quick Google check for ${p.business_name}`,
       lines: [`Hi ${esc(first(p.contact_name))},`,
         `Following up in case this got buried. Most shops we check are missing 3 to 5 easy fixes on Google that cost them calls every week.`,
-        `Your free report for ${esc(p.business_name)} is here: <a href="${goUrl(p.id)}">${SITE().replace(/^https?:\/\//, "")}/report</a>`] }) },
+        `Your free report for ${esc(p.business_name)} is here: <a href="${goUrl(p.id)}">${SITE().replace(/^https?:\/\//, "")}/report</a>`,
+        `If you're paying a lot each month for a website that hasn't been touched in a while: we'll update yours and your Google profile for $89 the first month, then $25 a month after that. Reply "website" and I'll send details.`] }) },
   { gapDays: 5, build: (p: any) => ({
       subject: `Last note about ${p.business_name}`,
       lines: [`Hi ${esc(first(p.contact_name))},`,
