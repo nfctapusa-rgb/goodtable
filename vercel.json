@@ -10,7 +10,7 @@
     },
     {
       "path": "/api/cron/outreach",
-      "schedule": "5 16 * * 1-5"
+      "schedule": "5 16 * * *"
     },
     {
       "path": "/api/cron/monthly",
@@ -22,7 +22,7 @@
     },
     {
       "path": "/api/cron/prospect",
-      "schedule": "35 15 * * 1-5"
+      "schedule": "35 15 * * *"
     }
   ]
 }

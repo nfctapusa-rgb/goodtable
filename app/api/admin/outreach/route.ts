@@ -57,7 +57,14 @@ export async function POST(req: Request) {
 // Remote run from a link: ?key=...&action=start|send. Returns JSON.
 export async function GET(req: Request) {
   const u = new URL(req.url);
-  if (!process.env.ADMIN_KEY || u.searchParams.get("key") !== process.env.ADMIN_KEY || !["start", "send", "test"].includes(u.searchParams.get("action") ?? "")) return new NextResponse("Not found", { status: 404 });
+  if (!process.env.ADMIN_KEY || u.searchParams.get("key") !== process.env.ADMIN_KEY || !["start", "send", "test", "stats"].includes(u.searchParams.get("action") ?? "")) return new NextResponse("Not found", { status: 404 });
+  if (u.searchParams.get("action") === "stats") {
+    const sql = await db();
+    const byStatus = await sql`SELECT status, source, count(*)::int n, count(*) FILTER (WHERE email IS NOT NULL)::int with_email FROM prospects GROUP BY 1,2 ORDER BY 3 DESC`;
+    const sent24 = await sql`SELECT count(*)::int n FROM prospects WHERE last_sent_at > now() - interval '24 hours'`;
+    const calls = await sql`SELECT count(*)::int n FROM prospect_calls`.catch(() => [{ n: null }]);
+    return NextResponse.json({ byStatus, sent24: sent24[0], calls: calls[0] });
+  }
   const fd = new FormData();
   for (const [k, v] of u.searchParams) fd.set(k, v);
   const r = await POST(new Request(req.url, { method: "POST", body: fd }));
