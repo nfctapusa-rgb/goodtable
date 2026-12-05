@@ -256,6 +256,18 @@ function ReportView({ r, onReset }: { r: Report; onReset: () => void }) {
       <div className="card aisite"><div><b>See your AI-built website</b><p className="muted small">We built a new site for {r.businessName} that fixes every SEO issue above.</p></div>
         <button className="btn lime sm" onClick={() => { try { sessionStorage.setItem("lokly_report", JSON.stringify(r)); } catch {} location.href = "/preview"; }}>Show me</button></div>
 
+      {r.placeId && (
+        <div className="card" style={{ border: "2px solid #142133" }}>
+          <p className="eyebrow">Holiday deal · ends Jan 1</p>
+          <h3 style={{ margin: "4px 0 8px" }}>We'll fix all of this for {r.businessName}: $89, then $25/mo</h3>
+          <p className="muted small">Free website build or refresh, full Google profile cleanup, and setup on Google, Bing, Apple Maps and AI search. Month to month after that.</p>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
+            <a className="btn lime" href={`/api/buy?item=launch&ref=${encodeURIComponent(`grader-${r.placeId}`)}`}>Claim it for $89</a>
+            <a className="btn ghost" href={`/launch/${encodeURIComponent(r.placeId)}`}>See exactly what we'd do</a>
+          </div>
+        </div>
+      )}
+
       {loggedIn === false && <Gate r={r} failed={failed} />}
 
       {loggedIn && <SaveReport r={r} pct={pct} fixes={failed.slice(0, 3).map(c => c.title)} />}
