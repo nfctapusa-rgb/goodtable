@@ -121,7 +121,37 @@ export async function runOutreach() {
       sent++;
     } catch (e) { failed++; await sql`UPDATE prospects SET notes = ${String((e as Error).message).slice(0, 200)} WHERE id = ${p.id}`; }
   }
-  return { sent, failed, cap: DAILY_CAP(), remainingToday: room - sent };
+  const holiday = await runHoliday(sql, room - sent - failed).catch(e => ({ error: String(e) }));
+  return { sent, failed, holiday, cap: DAILY_CAP(), remainingToday: room - sent };
+}
+
+// Holiday re-touch (until Jan 1): one email to leads who already got our older emails but never heard the
+// holiday deal. Uses whatever is left of the daily cap after the main sequence. Skips anyone who replied,
+// opened a report, bought, unsubscribed or bounced, and anyone we emailed in the last 3 days.
+const HOLIDAY_END = new Date("2027-01-01T08:00:00Z");
+export function holidayEmail(p: any) {
+  const deck = p.place_id ? `${SITE()}/launch/${encodeURIComponent(p.place_id)}` : `${SITE()}/launch`;
+  return { subject: `Holiday deal for ${p.business_name} (ends Jan 1)`, lines: [`Hi ${esc(first(p.contact_name))},`,
+    `Quick one before the year ends. Through Jan 1 we're doing a free website build, or a free refresh of the site you already have, plus a full Google profile cleanup, all in one $89 package. After that it's $25 a month and we keep your website and Google profile updated.`,
+    `<a href="${deck}">Here's exactly what we'd do for ${esc(p.business_name)}</a>`,
+    `Reply here or text me at (323) 332-0577 if you want in.`, `Mark`] };
+}
+async function runHoliday(sql: any, room: number) {
+  if (room <= 0 || Date.now() > HOLIDAY_END.getTime()) return { sent: 0 };
+  await sql`ALTER TABLE prospects ADD COLUMN IF NOT EXISTS holiday_at timestamptz`;
+  const BAD = /@(booksy|vagaro|squareup|wix|godaddy|monro|yelp|google|facebook|shopify|styleseat|example)\.|\.site$|^(ir|investor|investors|press|media|legal|privacy|abuse|noreply|no-reply)@/i;
+  const due = await sql`SELECT p.* FROM prospects p WHERE p.status IN ('emailed', 'finished') AND p.holiday_at IS NULL
+    AND (p.last_sent_at IS NULL OR p.last_sent_at < now() - interval '3 days') AND p.created_at < now() - interval '1 day'
+    AND NOT EXISTS (SELECT 1 FROM suppressions s WHERE s.email = p.email) ORDER BY p.last_sent_at NULLS FIRST LIMIT ${room}` as any[];
+  let sent = 0;
+  for (const p of due) {
+    if (BAD.test(p.email ?? "")) { await sql`UPDATE prospects SET holiday_at = now() WHERE id = ${p.id}`; continue; }
+    if (sent) await new Promise(r => setTimeout(r, 700));
+    const m = holidayEmail(p);
+    try { await sendEmail(p.email, m.subject, html(m.lines, p.id), {}); await sql`UPDATE prospects SET holiday_at = now(), last_sent_at = now() WHERE id = ${p.id}`; sent++; }
+    catch { /* try again tomorrow */ }
+  }
+  return { sent, waiting: due.length - sent };
 }
 
 export async function suppress(email: string, reason: string) {
