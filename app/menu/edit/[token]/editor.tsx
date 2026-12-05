@@ -68,7 +68,7 @@ export function Editor({ token, initial, isNew, stats }: { token: string; initia
       <section className="me-card me-grow">
         <h2>Grow {m.name}</h2>
         <div className="me-nfc">
-          <div className="me-nfc-top"><span className="me-ico">📲</span><div><b>NFC tap menu cards, $9.99 each</b><small>Programmed to this menu before we ship them. Guests tap their phone on the table and your menu opens. Edit the menu anytime, the cards always show the latest.</small></div></div>
+          <div className="me-nfc-top"><span className="me-ico">📲</span><div><b>NFC tap menu cards, $13.99 each + shipping</b><small>Programmed to this menu before we ship them. Guests tap their phone on the table and your menu opens. Edit the menu anytime, the cards always show the latest.</small></div></div>
           <div className="me-nfc-row">
             <label>How many tables?
               <div className="me-qty">
@@ -77,7 +77,7 @@ export function Editor({ token, initial, isNew, stats }: { token: string; initia
                 <button type="button" aria-label="More" onClick={() => setTables(t => Math.min(50, t + 1))}>+</button>
               </div>
             </label>
-            <a className="btn dark" href={`/api/buy?item=nfc_menu&qty=${tables}&menu=${encodeURIComponent(m.slug)}&ref=menu-${m.slug}`}>Order {tables} card{tables > 1 ? "s" : ""} · ${(tables * 9.99).toFixed(2)}</a>
+            <a className="btn dark" href={`/api/buy?item=nfc_menu&qty=${tables}&menu=${encodeURIComponent(m.slug)}&ref=menu-${m.slug}`}>Order {tables} card{tables > 1 ? "s" : ""} · ${(tables * 13.99).toFixed(2)}</a>
           </div>
           <p className="small">Want your restaurant on Lokly's Instagram? <a href="/featured">Send us a photo</a>.</p>
           <ul className="me-deals">

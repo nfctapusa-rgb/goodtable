@@ -27,7 +27,7 @@ export function buyUrl(item: string, qty: number, ctx: { businessId?: string; em
 export const itemForVariant = (id: string | number) => Object.entries(variants()).find(([, v]) => String(v) === String(id))?.[0];
 
 export const shopifyPlans = () => process.env.PAYMENTS_PROVIDER === "shopify" && shopifyReady();
-function sellingPlans(): Record<string, string> { try { return JSON.parse(process.env.SHOPIFY_SELLING_PLANS ?? "{}"); } catch { return {}; } }
+export function sellingPlans(): Record<string, string> { try { return JSON.parse(process.env.SHOPIFY_SELLING_PLANS ?? "{}"); } catch { return {}; } }
 
 // Online-store cart link that adds the plan (with its monthly selling plan) and jumps to checkout.
 // The business id rides along as a hidden line-item property so the order webhook can activate it.

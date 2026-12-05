@@ -22,6 +22,6 @@ export async function POST(req: Request) {
   await sendEmail(email, `Your free ${name} menu is live`, `<p>Hi! Your Lokly Menu is live at <a href="${menuUrl(slug)}">${menuUrl(slug)}</a>.</p>
     <p><b>Your private edit link</b> (keep it safe, anyone with it can edit):<br><a href="${editUrl(token)}">${editUrl(token)}</a></p>
     <p>Add your logo, banner, menu items, prices and specials.</p>
-    <p><b>Want guests to open it with one tap?</b> Order NFC table cards for $9.99 each. We program every card to your menu before shipping: <a href="https://lokly.pro/api/buy?item=nfc_menu&qty=10&menu=${slug}&ref=menu-${slug}">order 10 cards ($99.90)</a>, or pick your exact table count in your editor.</p><p>— Lokly</p>`).catch(() => null);
+    <p><b>Want guests to open it with one tap?</b> Order NFC table cards for $13.99 each (plus shipping). We program every card to your menu before shipping: <a href="https://lokly.pro/api/buy?item=nfc_menu&qty=10&menu=${slug}&ref=menu-${slug}">order 10 cards ($139.90 + shipping)</a>, or pick your exact table count in your editor.</p><p>— Lokly</p>`).catch(() => null);
   return NextResponse.redirect(new URL(`/menu/edit/${token}?new=1`, req.url), 303);
 }
