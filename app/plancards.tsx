@@ -25,10 +25,10 @@ export function PlanCards({ context, compact }: { context?: { businessName?: str
         ))}
       </div>
       <div className="plancard hl" style={{marginTop:16}}>
-        <h3 className="pname">Website + Google Launch</h3>
+        <h3 className="pname">Holiday Launch Package</h3>
         <div className="price"><b>$89</b><span> first month</span></div>
-        <p className="pnote">Then $25/mo for Google + website management</p>
-        <p className="pblurb">Already paying $89 or more a month for a website? Keep your site. We optimize it (or build you a new one), set up Google, Bing, Apple Maps and AI search, and connect your ordering. After month one it's $25 a month and we keep both updated.</p>
+        <p className="pnote">Ends Jan 1 · then $25/mo for Google + website management</p>
+        <p className="pblurb">Free website build, or free optimization of the site you have. We set up Google, Bing, Apple Maps and AI search, and connect your ordering. After month one it's $25 a month and we keep both updated.</p>
         <a className="btn lime wide" href="/launch">See your Launch Package</a>
       </div>
       <p className="tiny muted center agree">Month to month, cancel anytime. Rankings are set by Google and aren't guaranteed.</p>

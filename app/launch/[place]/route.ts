@@ -32,8 +32,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ place: s
   const siteHref = `/start?plan=site&name=${encodeURIComponent(name)}&place=${encodeURIComponent(p.id)}&src=launch`;
   const localHref = `/start?plan=local&name=${encodeURIComponent(name)}&place=${encodeURIComponent(p.id)}${site ? `&website=${encodeURIComponent(site)}` : ""}&src=launch`;
   const main = hasSite
-    ? { price: "$89", unit: " first month", tag: "Then $25/mo for Google + website", what: "We refresh the website you already have (or rebuild it) and optimize your Google profile.", href: launchHref, cta: "Start the $89 Launch Package" }
-    : { price: "$299", unit: " one time", tag: "3 months of management free, then $39/mo", what: "We build your website from scratch and optimize your Google profile.", href: siteHref, cta: "Start the $299 Launch Package" };
+    ? { price: "$89", unit: " first month", tag: "Holiday deal: free website optimization, then $25/mo", what: "We refresh the website you already have (or rebuild it) and optimize your Google profile.", href: launchHref, cta: "Start the $89 Launch Package" }
+    : { price: "$89", unit: " first month", tag: "Holiday deal: free website build, then $25/mo", what: "Through Jan 1 we build your website for free and optimize your Google profile.", href: launchHref, cta: "Start the $89 Launch Package" };
   const findings = audit?.findings.length ? audit.findings : hasSite ? ["Your site loads and has the basics. We'd tighten it up for Google and AI search and keep it fresh every month."] : [];
 
   const slides = [
@@ -63,7 +63,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ place: s
       <li>A reply to every Google review</li><li>Weekly posts and offers on your Google profile</li><li>Website updates whenever you text us a change</li><li>A monthly email with your calls, directions and views</li></ul>
       <p class="lead">Month to month. Cancel anytime.</p></div></section>`,
     `<section class="slide"><div class="in"><p class="eyebrow">Your options</p><h2>Pick how you start</h2><div class="offers">
-      <div class="offer hot"><h3>Launch Package</h3><p class="big">${main.price}<span style="font-size:.45em">${main.unit}</span></p><span class="tag" style="margin:0 0 14px">${esc(main.tag)}</span><p>${esc(main.what)}</p></div>
+      <div class="offer hot"><h3>Holiday Launch Package · ends Jan 1</h3><p class="big">${main.price}<span style="font-size:.45em">${main.unit}</span></p><span class="tag" style="margin:0 0 14px">${esc(main.tag)}</span><p>${esc(main.what)}</p></div>
       <div class="offer"><h3>Google only</h3><p class="big">$25<span style="font-size:.45em">/mo</span></p><p>We manage your Google profile and you get the free NFC review card. Add the website anytime.</p></div></div></div></section>`,
     `<section class="slide wine"><div class="in"><p class="eyebrow">Ready when you are</p><h2>Let's launch ${esc(name)}.</h2>
       <div class="ctas"><a class="btn light" href="${esc(main.href)}">${esc(main.cta)}</a><a class="btn" style="border:2px solid var(--cream)" href="${esc(localHref)}">Just Google, $25/mo</a></div>
@@ -73,6 +73,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ place: s
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>${esc(name)} × Lokly Launch Package</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Archivo:wght@400;600;700&display=swap">
 <style>${DECK_CSS}</style></head><body><div class="deck" id="deck">${slides.join("\n")}</div>${DECK_BAR}<script>${DECK_JS}</script></body></html>`;
-  void u;
+  void u; void siteHref;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, s-maxage=86400, stale-while-revalidate=604800" } });
 }
