@@ -29,9 +29,6 @@ const SERVICES: [string, string][] = [
   ["Zip-code postcard mailers", "Postcards to the homes around you, with a tracked QR code."],
 ];
 
-// Partner referral link (customer financing). Partner not named publicly until approved.
-const FINANCING_LINK = "https://join.withcherry.com/demo-book?cref=WJAM99JG";
-
 const WEEK: [string, string][] = [
   ["Mon", "Your weekly offer goes up on Google"],
   ["Tue", "New reviews get a personal reply"],
@@ -123,7 +120,7 @@ export default function Home() {
             <p className="res-kind">Customer payment plans</p>
             <p className="res-big"><b>Free</b> <span>demo with our financing partner</span></p>
             <ul className="res-facts"><li>Customers split the cost into monthly payments</li><li>You get paid up front</li><li>Book a short demo to see if it fits</li></ul>
-            <a className="btn dark" href={FINANCING_LINK} target="_blank" rel="noopener sponsored">Book a free demo</a>
+            <a className="btn dark" href="/payment-plans">See how it works</a>
           </article>
         </div>
         <p className="sh-fine">Lokly may earn a referral commission from this partner, at no extra cost to you.</p>
