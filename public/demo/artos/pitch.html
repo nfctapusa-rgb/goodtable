@@ -254,11 +254,11 @@ ul.checks li::after{content:"";position:absolute;left:6px;top:calc(.2em + 5px);w
     <h2>Which one fits Arto’s?</h2>
     <div class="offers">
       <div class="offer"><h3>Google Management</h3><p class="big">$25<span style="font-size:.45em">/mo</span></p><span class="tag" style="margin:0 0 14px">Founding price, locked for life</span><p>Weekly Google posts and photos, review card, free online menu, monthly report.</p></div>
-      <div class="offer hot"><h3>Website Package</h3><p class="big">$299</p><p>Website on your domain, listed on Google, Bing, Yahoo, Apple Maps and AI search, 3 months of Google management free, then $39/mo with hosting.</p></div>
+      <div class="offer hot"><h3>Launch deal</h3><p class="big">$89<span style="font-size:.45em"> first month</span></p><span class="tag" style="margin:0 0 14px">Then just $25/mo</span><p>Website on your domain, or we fix the one you have, plus your Google page. Listed on Google, Bing, Yahoo, Apple Maps and AI search. After that, we keep both updated for $25 a month.</p></div>
     </div>
     <div class="ctas">
       <a class="btn" href="/start?plan=local&src=artos-pitch">Start Google Management · $25/mo</a>
-      <a class="btn" style="background:var(--ink)" href="/start?plan=site&src=artos-pitch">Start Website Package · $299</a>
+      <a class="btn" style="background:var(--ink)" href="/api/buy?item=launch&ref=artos-pitch">Launch deal · $89, then $25/mo</a>
     </div>
   </div>
 </section>
@@ -288,5 +288,6 @@ let x0=null,y0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0
 addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));x0=null},{passive:true});
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>
+<p style="margin:0;padding:14px 20px;text-align:center;font:600 15px/1.4 Arial,sans-serif;background:#142133;color:#fff;position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:11;padding:8px 16px;font-size:13px">Ask me about a free rate check on your card processing, $250 if we beat your rate.</p>
 </body>
 </html>

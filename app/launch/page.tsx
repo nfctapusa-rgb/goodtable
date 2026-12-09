@@ -19,7 +19,7 @@ export default function LaunchFinder() {
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "56px 20px 80px", fontFamily: "Archivo, Arial, sans-serif" }}>
       <h1 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontWeight: 400, fontSize: "clamp(2.2rem,7vw,3.4rem)", lineHeight: 1.05, margin: 0 }}>See your Launch Package</h1>
       <p style={{ fontSize: "1.1rem", lineHeight: 1.5, color: "#5A514A", margin: "16px 0 28px" }}>
-        Type your business name. We'll check your Google profile and website and show you exactly what we'd fix. Holiday deal through Jan 1: free website build or website optimization plus Google setup, all for $89, then $25/mo.
+        Type your business name. We'll check your Google profile and website and show you exactly what we'd fix. Launch deal: free website build or website fix plus Google setup, all for $89, then $25/mo.
       </p>
       <label htmlFor="biz" style={{ fontWeight: 700, display: "block", marginBottom: 8 }}>Business name and city</label>
       <input id="biz" value={q} onChange={e => setQ(e.target.value)} placeholder="e.g. Aunt Eleanor's Los Angeles" autoComplete="organization"

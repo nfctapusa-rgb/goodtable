@@ -12,24 +12,24 @@ export function PlanCards({ context, compact }: { context?: { businessName?: str
   };
   return (
     <>
+      <div className="plancard hl" style={{marginBottom:16}}>
+        <h3 className="pname">Launch deal</h3>
+        <div className="price"><b>$89</b><span> first month</span></div>
+        <p className="pnote">Then $25/mo for Google + website management</p>
+        <p className="pblurb">We build your website, or fix the one you have, and set up Google, Bing, Apple Maps and AI search. After month one it's $25 a month and we keep both updated. Free NFC review card.</p>
+        <a className="btn lime wide" href="/launch">See your Launch deal</a>
+      </div>
       <div className={`plans ${compact ? "compact" : ""}`}>
-        {PLANS.filter(p => !p.addon).map(p => (
+        {PLANS.filter(p => !p.addon && p.id !== "site").map(p => (
           <div key={p.id} className={`plancard ${p.highlight ? "hl" : ""}`}>
             <h3 className="pname">{p.name}</h3>
             <div className="price"><b>${p.price}</b><span>{p.interval === "month" ? " a month" : " one-time"}</span></div>
             {p.id === "site" && <p className="pnote">3 months of management free, then $39/mo</p>}
-            {p.id === "local" && <p className="pnote">Founding price, regularly $29</p>}
+            {p.id === "local" && <p className="pnote">For shops happy with their website</p>}
             <p className="pblurb">{p.blurb}</p>
             <a className={`btn ${p.highlight ? "lime" : "dark"} wide`} href={q(p.id)}>{p.cta}</a>
           </div>
         ))}
-      </div>
-      <div className="plancard hl" style={{marginTop:16}}>
-        <h3 className="pname">Holiday Launch Package</h3>
-        <div className="price"><b>$89</b><span> first month</span></div>
-        <p className="pnote">Ends Jan 1 · then $25/mo for Google + website management</p>
-        <p className="pblurb">Free website build, or free optimization of the site you have. We set up Google, Bing, Apple Maps and AI search, and connect your ordering. After month one it's $25 a month and we keep both updated.</p>
-        <a className="btn lime wide" href="/launch">See your Launch Package</a>
       </div>
       <p className="tiny muted center agree">Month to month, cancel anytime. Rankings are set by Google and aren't guaranteed.</p>
     </>

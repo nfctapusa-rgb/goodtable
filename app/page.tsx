@@ -10,15 +10,28 @@ const BLOCK = [
   { name: "Corner Jewelry", kind: "Jewelry repair", awn: "#22324A", sign: "#FFD23F", ink: "#142133" },
 ];
 
-// Anonymized results from Google Business Profile data (pulled Nov 2026).
-const RESULTS: { label: string; jump: number; months: [string, number][]; facts: string[] }[] = [
-  { label: "Hibachi takeout, Inland Empire", jump: 132,
-    months: [["May", 1464], ["Jun", 1223], ["Jul", 1100], ["Aug", 1284], ["Sep", 1781], ["Oct", 4125]],
-    facts: ["Calls from Google up 22% in the last 30 days", "Calls, website visits and directions up 37%", "4.9 stars"] },
-  { label: "Teppanyaki takeout, Downtown LA", jump: 57,
-    months: [["May", 8258], ["Jun", 7685], ["Jul", 8540], ["Aug", 9171], ["Sep", 9025], ["Oct", 14201]],
-    facts: ["15,189 Google views in the last 30 days", "Calls, website visits and directions up 15%", "5.0 stars across 170+ reviews"] },
+// Named results, same numbers as the /demo/ pitch decks. Google Business
+// Profile data, Oct 13 - Nov 30, 2026 vs the same-length period before.
+const RESULTS: { label: string; jump: number; what: string; bars: [string, number][]; facts: string[] }[] = [
+  { label: "Flamebachi · 225 W 7th St, Downtown LA", jump: 56, what: "Google appearances",
+    bars: [["Before", 15667], ["With Lokly", 24397]],
+    facts: ["24,397 Google appearances, up from 15,667", "240 direction requests, up from 154", "128 website clicks, up from 92 (+39%)"] },
+  { label: "Corleone Pizza · 310 W 7th St, Downtown LA", jump: 64, what: "website clicks from Google",
+    bars: [["Before", 50], ["With Lokly", 82]],
+    facts: ["82 website clicks from Google, up from 50", "10,841 Google appearances, up from 8,958 (+21%)", "212 customer actions, up from 170 (+25%)"] },
 ];
+
+const SERVICES: [string, string][] = [
+  ["Google Business Profile management", "Weekly posts, a reply to every review, fresh photos, and a monthly email with your numbers."],
+  ["Website builds", "A fast site on your own domain, built from your Google profile. Or we fix the one you have."],
+  ["NFC Google review cards", "Customers tap their phone and your review page opens."],
+  ["NFC and digital menus", "A free online menu, plus tap cards for every table."],
+  ["Zip-code postcard mailers", "Postcards to the homes around you, with a tracked QR code."],
+];
+
+const SEKURE_LINK = "sms:+13233320577?&body=Hi%2C%20I%27d%20like%20the%20free%20card-processing%20rate%20check.";
+// TODO: swap in the Lendavo (Credit Suite) referral link.
+const LENDAVO_LINK = "#lendavo-link-coming";
 
 const WEEK: [string, string][] = [
   ["Mon", "Your weekly offer goes up on Google"],
@@ -35,9 +48,9 @@ export default function Home() {
     <>
       <section className="sh-hero">
         <div className="wrap">
-          <a href="/launch" className="promo"><b>Holiday deal</b><span>Free website + Google setup for $89, then $25/mo. <u>See your plan</u></span></a>
-          <h1 className="sh-title">Get found by the people on your block.</h1>
-          <p className="sh-lead">Lokly builds your website, runs your Google Business Profile every week, and answers every review. Local shops across the US, all done for you. No call center, no long contract.</p>
+          <a href="/launch" className="promo"><b>Launch deal</b><span>Website + Google setup for $89, then $25/mo. <u>See your plan</u></span></a>
+          <h1 className="sh-title">Get found. Get paid. Get funded.</h1>
+          <p className="sh-lead">We help local shops get found on Google, get paid for less, and get funded. Your website and Google profile, done for you every week. No call center, no long contract.</p>
           <SearchHero cta="Check my business" />
           <p className="sh-note">Free report in about a minute. No sign-up.</p>
         </div>
@@ -59,20 +72,20 @@ export default function Home() {
 
       <section className="wrap sh-results">
         <h2 className="sh-h2">Real numbers from shops we manage.</h2>
-        <p className="sh-sub">Google's own data for two takeout locations we took over in mid-October. Owners asked us to keep their names private. <a href="/results">See all results</a>.</p>
+        <p className="sh-sub">Two takeout spots on 7th Street in Downtown LA. Google's own data, Oct 13 to Nov 30, 2026, compared with the same stretch before we started. <a href="/results">See all results</a>.</p>
         <div className="res-grid">
           {RESULTS.map(r => (
             <article key={r.label} className="res">
               <p className="res-kind">{r.label}</p>
-              <p className="res-big"><b>+{r.jump}%</b> <span>Google views, September to October</span></p>
-              <div className="res-bars" aria-label={`Monthly Google views: ${r.months.map(([m, v]) => `${m} ${v.toLocaleString()}`).join(", ")}`}>
-                {r.months.map(([m, v]) => <div key={m}><i style={{ height: `${(v / Math.max(...r.months.map(x => x[1]))) * 100}%` }} className={m === "Oct" ? "on" : ""} /><small>{m}</small></div>)}
+              <p className="res-big"><b>+{r.jump}%</b> <span>{r.what}</span></p>
+              <div className="res-bars" aria-label={`${r.what}: ${r.bars.map(([m, v]) => `${m} ${v.toLocaleString()}`).join(", ")}`}>
+                {r.bars.map(([m, v], i) => <div key={m}><i style={{ height: `${(v / Math.max(...r.bars.map(x => x[1]))) * 100}%` }} className={i === r.bars.length - 1 ? "on" : ""} /><small>{m}</small></div>)}
               </div>
               <ul className="res-facts">{r.facts.map(f => <li key={f}>{f}</li>)}</ul>
             </article>
           ))}
         </div>
-        <p className="sh-fine">Source: Google Business Profile performance data. Every business is different and Google decides rankings, so we can't promise the same results.</p>
+        <p className="sh-fine">Source: Google Business Profile performance data. Google decides rankings. Every business is different, so results aren't guaranteed.</p>
       </section>
 
       <section className="sh-week">
@@ -88,12 +101,39 @@ export default function Home() {
       <section className="wrap sh-plans">
         <h2 className="sh-h2">Pick what you need.</h2>
         <dl className="menu">
-          
-          <div><dt>Google management</dt><dd className="pr">$25 a month <s>$29</s></dd><dd className="ds">Review replies, weekly posts and offers, fresh photos, and a monthly email with your numbers. <b>Free NFC review card</b> for your counter.</dd></div>
-          <div className="pop"><dt>Website package</dt><dd className="pr">$299 once</dd><dd className="ds"><span className="tag">Most shops start here</span> We build your site and optimize your Google profile. <b>3 months of management free</b>, then $39 a month for management, hosting and up to 3 changes a week.</dd></div>
+          <div className="pop"><dt>Launch deal</dt><dd className="pr">$89, then $25/mo</dd><dd className="ds"><span className="tag">Most shops start here</span> First month: we build your website, or fix the one you have, and set up your Google profile. After that it's <b>$25 a month</b> and we keep both updated. <b>Free NFC review card</b>. <a href="/launch">See your plan</a></dd></div>
+          <div><dt>Google management</dt><dd className="pr">$25 a month</dd><dd className="ds">Already have a site you like? Review replies, weekly posts and offers, fresh photos, and a monthly email with your numbers. Free NFC review card.</dd></div>
           <div><dt>Lokly Pro</dt><dd className="pr">$99 a month</dd><dd className="ds">Management plus your website, online ordering, a live analytics dashboard and our marketing tools.</dd></div>
         </dl>
         <p className="sh-fine">Month to month. Cancel anytime. <a href="/pricing">See everything included</a></p>
+      </section>
+
+      <section className="wrap sh-plans">
+        <h2 className="sh-h2">Everything we do.</h2>
+        <dl className="menu">
+          {SERVICES.map(([t, d]) => <div key={t}><dt>{t}</dt><dd className="ds">{d}</dd></div>)}
+        </dl>
+        <p className="sh-fine"><a href="/pricing">Prices and add-ons</a> · <a href="/menu">Free menu</a> · <a href="/mailers">Postcards</a></p>
+      </section>
+
+      <section className="wrap sh-results" id="payments-funding">
+        <h2 className="sh-h2">Payments &amp; funding.</h2>
+        <p className="sh-sub">Two free checks for shop owners, through partners we trust.</p>
+        <div className="res-grid">
+          <article className="res">
+            <p className="res-kind">Get paid for less</p>
+            <p className="res-big"><b>$250</b> <span>if our partner beats your rate and you switch</span></p>
+            <ul className="res-facts"><li>Free card-processing rate check</li><li>Send us one recent statement</li><li>No switch, no cost</li></ul>
+            <a className="btn dark" href={SEKURE_LINK}>Check my rate</a>
+          </article>
+          <article className="res">
+            <p className="res-kind">Get funded</p>
+            <p className="res-big"><b>Free</b> <span>funding blueprint + D&amp;B business credit report</span></p>
+            <ul className="res-facts"><li>See what funding you qualify for</li><li>Your Dun &amp; Bradstreet business credit report</li><li>No cost to check</li></ul>
+            <a className="btn dark" href={LENDAVO_LINK}>Get my blueprint</a>
+          </article>
+        </div>
+        <p className="sh-fine">Lokly earns a referral commission from these partners, at no extra cost to you.</p>
       </section>
 
       <section className="sh-end">

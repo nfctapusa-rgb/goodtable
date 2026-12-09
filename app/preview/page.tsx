@@ -50,7 +50,7 @@ export default function Preview() {
         <div className="pvctl">
           <div className="seg"><button className={view === "mobile" ? "on" : ""} onClick={() => setView("mobile")}>Mobile</button>
             <button className={view === "desktop" ? "on" : ""} onClick={() => setView("desktop")}>Desktop</button></div>
-          <a href="/start?plan=site" className="btn lime">Launch this site · $299</a>
+          <a href="/launch" className="btn lime">Launch this site · $89</a>
         </div>
       </div>
 
@@ -127,7 +127,7 @@ export default function Preview() {
         </div>
       </div>
 
-      <div className="pv-sticky"><div><b>Like it?</b><span>Live in 48 hours. 3 months of Google management free.</span></div><a href="/start?plan=site" className="btn lime">Launch · $299</a></div>
+      <div className="pv-sticky"><div><b>Like it?</b><span>Live in 48 hours. $89, then $25/mo.</span></div><a href="/launch" className="btn lime">Launch · $89</a></div>
 
       <div className="wrap pvfix">
         <h2 className="h2">What's already fixed on this site</h2>
@@ -136,7 +136,7 @@ export default function Preview() {
             ["Mobile first", "Fast, responsive, tap-to-call"], ["Local keywords", `Built around “${m.tagline}”`], ["FAQ section", "Answers Google and AI assistants can quote"]]
             .map(([a, b]) => <div key={a} className="card feat"><h3>✓ {a}</h3><p className="muted">{b}</p></div>)}
         </div>
-        <div className="center" style={{ marginTop: 28 }}><a href="/start?plan=site" className="btn dark lg">Launch my site for $299, 3 months free</a></div>
+        <div className="center" style={{ marginTop: 28 }}><a href="/launch" className="btn dark lg">Launch my site for $89, then $25/mo</a></div>
       </div>
     </main>
   );
