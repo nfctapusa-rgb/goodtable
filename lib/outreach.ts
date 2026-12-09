@@ -189,10 +189,21 @@ function merge(s: string, p: any, html: boolean) {
   return s.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in vals ? (html && k !== "report_link" ? esc(vals[k]) : vals[k]) : m));
 }
 
+// Payment-plans P.S. (financing partner referral), only for health and wellness practices the
+// partner onboards, and only on the first two emails. Links to our own page, which carries the disclosure.
+const HEALTH = /\bdent|orthodon|chiropract|med ?spa|aesthetic|dermatolog|plastic surg|cosmetic surg|\bvet|veterinar|animal hosp|optomet|optician|eye care|hearing|audiolog|physical therap|wellness|pain manag/i;
+export const isHealthPractice = (p: any) => HEALTH.test(String(p?.category ?? ""));
+export function paymentPlansPS(p: any, step: number): string[] {
+  if (step > 1 || !isHealthPractice(p)) return [];
+  return [`P.S. We can also help ${esc(p.business_name)} offer patient payment plans: patients pay monthly, you get paid up front. <a href="${SITE()}/payment-plans?src=outreach">Here's how it works</a>.`];
+}
+
 export function renderEmail(p: any, step: number, tpls: Tpl[]) {
   const t = tpls[step];
-  if (!t) return preview(p, step);
-  const body = merge(t.html, p, true);
+  const ps = paymentPlansPS(p, step);
+  if (!t) { const m = STEPS[step].build(p); return { subject: m.subject, html: html([...m.lines, ...ps], p.id ?? 0) }; }
+  const psHtml = ps.map(l => `<p>${l}</p>`).join(""), merged = merge(t.html, p, true);
+  const body = /<\/body>/i.test(merged) ? merged.replace(/<\/body>/i, `${psHtml}</body>`) : merged + psHtml;
   const foot = `<p style="font-size:12px;color:#6B7785;margin-top:24px;font-family:Arial,sans-serif">${esc(postalAddress())}<br>Don't want these emails? <a href="${optoutUrl(p.id ?? 0)}" style="color:#6B7785">Unsubscribe</a>.</p>`;
   const html = /<\/body>/i.test(body) ? body.replace(/<\/body>/i, `${foot}</body>`) : `<!doctype html><html><body style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#142133;max-width:560px">${body}${foot}</body></html>`;
   return { subject: merge(t.subject || STEPS[step].build(p).subject, p, false), html };
