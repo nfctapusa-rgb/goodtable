@@ -13,7 +13,7 @@ export function PlanCards({ context, compact }: { context?: { businessName?: str
   return (
     <>
       <div className={`plans ${compact ? "compact" : ""}`}>
-        {PLANS.filter(p => !p.addon).map(p => (
+        {PLANS.filter(p => !p.addon && p.id !== "site").map(p => (
           <div key={p.id} className={`plancard ${p.highlight ? "hl" : ""}`}>
             <h3 className="pname">{p.name}</h3>
             <div className="price"><b>${p.price}</b><span>{p.interval === "month" ? " a month" : " one-time"}</span></div>
@@ -25,9 +25,9 @@ export function PlanCards({ context, compact }: { context?: { businessName?: str
         ))}
       </div>
       <div className="plancard hl" style={{marginTop:16}}>
-        <h3 className="pname">Holiday Launch Package</h3>
+        <h3 className="pname">Website + Google</h3>
         <div className="price"><b>$89</b><span> first month</span></div>
-        <p className="pnote">Ends Jan 1 · then $25/mo for Google + website management</p>
+        <p className="pnote">Then $25/mo for Google + website management</p>
         <p className="pblurb">Free website build, or free optimization of the site you have. We set up Google, Bing, Apple Maps and AI search, and connect your ordering. After month one it's $25 a month and we keep both updated.</p>
         <a className="btn lime wide" href="/launch">See your Launch Package</a>
       </div>

@@ -339,5 +339,6 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='A
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
 else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 </script>
+<p style="position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;text-align:center;font:600 14px Archivo,Arial,sans-serif;color:#F3EADB;background:rgba(34,30,28,.85);padding:8px 12px">Ask me about a free rate check on your card processing, $250 if we beat your rate.</p>
 </body>
 </html>

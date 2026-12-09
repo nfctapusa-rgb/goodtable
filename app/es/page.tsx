@@ -13,7 +13,7 @@ const c: LangCopy = { lang: "es",
     ["Resultados en tu teléfono", "Ve cuántas personas te encontraron, te llamaron y pidieron direcciones."]],
   menuH: "Menú digital GRATIS para restaurantes", menuP: "Pon tu menú en línea gratis: tu logo, precios, especiales y un código QR para las mesas. Cámbialo cuando quieras desde tu celular.", menuCta: "Crear mi menú gratis",
   priceH: "Precios simples, sin contrato",
-  prices: [["$25/mes", "Manejo de tu perfil de Google"], ["$299", "Página web + 3 meses gratis"], ["$99/mes", "Lokly Pro: todo incluido"]],
+  prices: [["$25/mes", "Manejo de tu perfil de Google"], ["$89", "Página web + Google, luego $25/mes"], ["$99/mes", "Lokly Pro: todo incluido"]],
   proofH: "Resultados reales",
   proof: ["Restaurante en el centro de LA: +38% vistas en Google en 6 meses", "Barbería en DTLA: +53% llamadas desde Google", "Pizzería familiar: los clics a su página subieron de 5 a 124"],
   contactH: "¿Hablamos?", contactP: "Llama o manda texto al (323) 332-0577 o escribe a hello@lokly.pro. Estamos en el centro de Los Ángeles." };

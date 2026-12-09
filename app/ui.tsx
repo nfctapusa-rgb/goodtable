@@ -49,7 +49,7 @@ export function Footer() {
           <div><b>Company</b><a href="mailto:hello@lokly.pro">Contact</a><a href="/featured">Get featured</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
         </div>
       </div>
-      <div className="wrap muted small copy">© {new Date().getFullYear()} Lokly. Lokly is an independent company and is not affiliated with, endorsed by, or sponsored by Google, DoorDash or Uber Eats. Rankings are determined by Google and are not guaranteed.</div>
+      <div className="wrap muted small copy">© {new Date().getFullYear()} Lokly. Lokly is an independent company and is not affiliated with, endorsed by, or sponsored by Google, DoorDash or Uber Eats. Rankings are determined by Google and are not guaranteed.<br /><span className="disclose">Disclosure: Lokly earns a commission when a business uses our card-processing or funding partners, at no extra cost to the business owner.</span></div>
     </footer>
   );
 }

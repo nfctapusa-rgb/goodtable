@@ -20,7 +20,7 @@ export default function Compare() {
       </div>
       <div className="sc-price">
         <div><b>$25/mo</b><span>Google management</span></div>
-        <div><b>$299</b><span>Website + 3 months free</span></div>
+        <div><b>$89</b><span>Website + Google, then $25/mo</span></div>
         <div><b>$99/mo</b><span>Lokly Pro: everything</span></div>
       </div>
       <p className="sh-fine">No contracts. Cancel anytime. Rankings are decided by Google and never guaranteed.</p>

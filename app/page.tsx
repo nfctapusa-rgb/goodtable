@@ -35,7 +35,7 @@ export default function Home() {
     <>
       <section className="sh-hero">
         <div className="wrap">
-          <a href="/launch" className="promo"><b>Holiday deal</b><span>Free website + Google setup for $89, then $25/mo. <u>See your plan</u></span></a>
+          <a href="/launch" className="promo"><b>New</b><span>Website + Google setup for $89, then $25/mo. <u>See your plan</u></span></a>
           <h1 className="sh-title">Get found by the people on your block.</h1>
           <p className="sh-lead">Lokly builds your website, runs your Google Business Profile every week, and answers every review. Local shops across the US, all done for you. No call center, no long contract.</p>
           <SearchHero cta="Check my business" />
@@ -85,12 +85,33 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="wrap sh-services">
+        <h2 className="sh-h2">What we do.</h2>
+        <p className="sh-sub">I help local shops get found, get paid, and get funded.</p>
+        <ul className="svc">
+          <li><b>Google Business Profile management</b><span>Weekly posts, review replies, fresh photos, and a monthly email with your numbers.</span></li>
+          <li><b>Website builds</b><span>Fast, phone-first sites with your menu or services, hours and a clear order or call button.</span></li>
+          <li><b>NFC Google review cards</b><span>Customers tap their phone and your review page opens.</span></li>
+          <li><b>NFC and digital menus</b><span>A free online menu, plus tap-to-view cards for every table.</span></li>
+          <li><b>Zip-code postcard mailers</b><span>Your offer in mailboxes around your shop. <a href="/mailers">See mailers</a></span></li>
+        </ul>
+      </section>
+
+      <section className="wrap sh-money">
+        <h2 className="sh-h2">Payments &amp; funding.</h2>
+        <p className="sh-sub">Two free checks through partners we trust. No cost to you.</p>
+        <div className="money">
+          <article><h3>Free card-processing rate check</h3><p>Send a recent processing statement. If our partner beats your rate and you switch, you get <b>$250</b>.</p><a className="btn dark" href="sms:+13233320577?&body=Hi%20Mark%2C%20I%27d%20like%20a%20free%20rate%20check.">Get my rate check</a></article>
+          <article><h3>Free funding blueprint</h3><p>See what funding your business can qualify for, plus a free D&amp;B business credit report.</p><a className="btn dark" href="#funding-link">Get my blueprint</a></article>
+        </div>
+      </section>
+
       <section className="wrap sh-plans">
         <h2 className="sh-h2">Pick what you need.</h2>
         <dl className="menu">
           
           <div><dt>Google management</dt><dd className="pr">$25 a month <s>$29</s></dd><dd className="ds">Review replies, weekly posts and offers, fresh photos, and a monthly email with your numbers. <b>Free NFC review card</b> for your counter.</dd></div>
-          <div className="pop"><dt>Website package</dt><dd className="pr">$299 once</dd><dd className="ds"><span className="tag">Most shops start here</span> We build your site and optimize your Google profile. <b>3 months of management free</b>, then $39 a month for management, hosting and up to 3 changes a week.</dd></div>
+          <div className="pop"><dt>Website + Google</dt><dd className="pr">$89 first month</dd><dd className="ds"><span className="tag">Most shops start here</span> We build or refresh your site and optimize your Google profile. <b>Then $25 a month</b> to keep both updated. <a href="/launch">See your plan</a></dd></div>
           <div><dt>Lokly Pro</dt><dd className="pr">$99 a month</dd><dd className="ds">Management plus your website, online ordering, a live analytics dashboard and our marketing tools.</dd></div>
         </dl>
         <p className="sh-fine">Month to month. Cancel anytime. <a href="/pricing">See everything included</a></p>

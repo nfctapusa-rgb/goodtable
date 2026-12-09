@@ -72,7 +72,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ place: s
 
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>${esc(name)} × Lokly Launch Package</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Archivo:wght@400;600;700&display=swap">
-<style>${DECK_CSS}</style></head><body><div class="deck" id="deck">${slides.join("\n")}</div>${DECK_BAR}<script>${DECK_JS}</script></body></html>`;
+<style>${DECK_CSS}</style></head><body><div class="deck" id="deck">${slides.join("\n")}</div>${DECK_BAR}<p style="position:fixed;left:0;right:0;bottom:84px;z-index:9;margin:0;text-align:center;font:600 14px Archivo,Arial,sans-serif;color:#F3EADB;background:rgba(34,30,28,.85);padding:8px 12px">Ask me about a free rate check on your card processing, \$250 if we beat your rate.</p><script>${DECK_JS}</script></body></html>`;
   void u; void siteHref;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, s-maxage=86400, stale-while-revalidate=604800" } });
 }
