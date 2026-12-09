@@ -12,7 +12,7 @@ import { Attribution } from "./attribution";
 
 export const metadata: Metadata = {
   title: "Lokly | Get found by the people on your block",
-  description: "Lokly builds local business websites and manages Google Business Profiles for local businesses across the US. We help local shops get found, get paid, and get funded. Website + Google setup for $89, then $25/mo.",
+  description: "Lokly builds local business websites and manages Google Business Profiles for local businesses across the US. We help local shops get found and get paid. Website + Google setup for $89, then $25/mo.",
   metadataBase: new URL("https://lokly.pro"),
   alternates: { languages: { en: "https://lokly.pro", es: "https://lokly.pro/es", ko: "https://lokly.pro/ko" } },
 };

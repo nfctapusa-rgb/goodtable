@@ -29,9 +29,8 @@ const SERVICES: [string, string][] = [
   ["Zip-code postcard mailers", "Postcards to the homes around you, with a tracked QR code."],
 ];
 
-const SEKURE_LINK = "sms:+13233320577?&body=Hi%2C%20I%27d%20like%20the%20free%20card-processing%20rate%20check.";
-// TODO: swap in the Lendavo (Credit Suite) referral link.
-const LENDAVO_LINK = "#lendavo-link-coming";
+// Partner referral link (customer financing). Partner not named publicly until approved.
+const FINANCING_LINK = "https://join.withcherry.com/demo-book?cref=WJAM99JG";
 
 const WEEK: [string, string][] = [
   ["Mon", "Your weekly offer goes up on Google"],
@@ -49,8 +48,8 @@ export default function Home() {
       <section className="sh-hero">
         <div className="wrap">
           <a href="/launch" className="promo"><b>Launch deal</b><span>Website + Google setup for $89, then $25/mo. <u>See your plan</u></span></a>
-          <h1 className="sh-title">Get found. Get paid. Get funded.</h1>
-          <p className="sh-lead">We help local shops get found on Google, get paid for less, and get funded. Your website and Google profile, done for you every week. No call center, no long contract.</p>
+          <h1 className="sh-title">Get found. Get paid.</h1>
+          <p className="sh-lead">We help local shops get found on Google and get paid. Your website and Google profile, done for you every week. No call center, no long contract.</p>
           <SearchHero cta="Check my business" />
           <p className="sh-note">Free report in about a minute. No sign-up.</p>
         </div>
@@ -116,24 +115,18 @@ export default function Home() {
         <p className="sh-fine"><a href="/pricing">Prices and add-ons</a> · <a href="/menu">Free menu</a> · <a href="/mailers">Postcards</a></p>
       </section>
 
-      <section className="wrap sh-results" id="payments-funding">
-        <h2 className="sh-h2">Payments &amp; funding.</h2>
-        <p className="sh-sub">Two free checks for shop owners, through partners we trust.</p>
+      <section className="wrap sh-results" id="payment-plans">
+        <h2 className="sh-h2">Let customers pay over time.</h2>
+        <p className="sh-sub">Big ticket? Offer payment plans at checkout. You get paid up front. Free to set up.</p>
         <div className="res-grid">
           <article className="res">
-            <p className="res-kind">Get paid for less</p>
-            <p className="res-big"><b>$250</b> <span>if our partner beats your rate and you switch</span></p>
-            <ul className="res-facts"><li>Free card-processing rate check</li><li>Send us one recent statement</li><li>No switch, no cost</li></ul>
-            <a className="btn dark" href={SEKURE_LINK}>Check my rate</a>
-          </article>
-          <article className="res">
-            <p className="res-kind">Get funded</p>
-            <p className="res-big"><b>Free</b> <span>funding blueprint + D&amp;B business credit report</span></p>
-            <ul className="res-facts"><li>See what funding you qualify for</li><li>Your Dun &amp; Bradstreet business credit report</li><li>No cost to check</li></ul>
-            <a className="btn dark" href={LENDAVO_LINK}>Get my blueprint</a>
+            <p className="res-kind">Customer payment plans</p>
+            <p className="res-big"><b>Free</b> <span>demo with our financing partner</span></p>
+            <ul className="res-facts"><li>Customers split the cost into monthly payments</li><li>You get paid up front</li><li>Book a short demo to see if it fits</li></ul>
+            <a className="btn dark" href={FINANCING_LINK} target="_blank" rel="noopener sponsored">Book a free demo</a>
           </article>
         </div>
-        <p className="sh-fine">Lokly earns a referral commission from these partners, at no extra cost to you.</p>
+        <p className="sh-fine">Lokly may earn a referral commission from this partner, at no extra cost to you.</p>
       </section>
 
       <section className="sh-end">
