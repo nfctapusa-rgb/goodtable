@@ -1,6 +1,6 @@
 export const FAQ: [string, string][] = [
   ["What is Lokly?", "Lokly is a local marketing platform for small businesses across the US, based in Los Angeles. We manage your Google Business Profile, build your website, get you more Google reviews, and run social media, email, postcards and ads, all in one place with one bill."],
-  ["How much does Lokly cost?", "Google Business Profile management is $25 a month (founding price, regularly $29). A website is $299 one-time with 3 months of management free, then $39 a month. Lokly Pro, with everything included, is $99 a month. There are no contracts."],
+  ["How much does Lokly cost?", "Google Business Profile management is $25 a month (founding price, regularly $29). A website plus full Google setup is $89 for the first month, then $25 a month. Lokly Pro, with everything included, is $99 a month. There are no contracts."],
   ["Is the Google report really free?", "Yes. Enter your business name at lokly.pro/grader and you get your Google score and a list of what to fix in about a minute. No sign-up needed."],
   ["Is Lokly Menu free?", "Yes. Restaurants, cafés, bars and food trucks can create an online menu with their logo, banner, prices, specials and a QR code for free at lokly.pro/menu."],
   ["What kinds of businesses does Lokly work with?", "Restaurants, cafés, bars, food trucks, barbershops, salons, nail salons, jewelers, auto repair and detailing, tattoo studios, laundromats, florists, bakeries, pet groomers, retail shops and other local businesses."],
