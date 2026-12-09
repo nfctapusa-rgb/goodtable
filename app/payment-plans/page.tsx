@@ -2,25 +2,25 @@
 const FINANCING_LINK = "https://join.withcherry.com/demo-book?cref=WJAM99JG";
 
 export const metadata = {
-  title: "Payment plans for your customers | Lokly",
-  description: "Let customers split big purchases into monthly payments. You get paid up front. Book a free demo through Lokly.",
+  title: "Patient payment plans for practices | Lokly",
+  description: "For dental, med spa, vet and other health practices: patients split treatment into monthly payments, you get paid up front. Book a free demo through Lokly.",
 };
 
 const STEPS: [string, string][] = [
-  ["Book a free demo", "A short call with our financing partner. See if it fits your shop."],
-  ["Customers apply in minutes", "At the counter or online. Most get an answer right away."],
-  ["You get paid up front", "Customers pay over time. You don't wait for it."],
+  ["Book a free demo", "A short call with our financing partner. See if it fits your practice."],
+  ["Patients apply in minutes", "At the front desk or online. Most get an answer right away."],
+  ["You get paid up front", "Patients pay over time. You don't wait for it."],
 ];
 
-const FITS = ["Jewelers and repair shops", "Dental, med spa and wellness", "Vet clinics", "Auto repair", "Any shop with big tickets"];
+const FITS = ["Dental and orthodontics", "Med spas and aesthetics", "Plastic surgery and dermatology", "Veterinary clinics", "Chiropractic and physical therapy", "Vision and hearing care"];
 
 export default function PaymentPlans() {
   return (
     <>
       <section className="sh-hero">
         <div className="wrap">
-          <h1 className="sh-title">Let customers pay over time.</h1>
-          <p className="sh-lead">Big ticket? Customers split it into monthly payments. You get paid up front. Free to set up.</p>
+          <h1 className="sh-title">Let patients pay over time.</h1>
+          <p className="sh-lead">For health and wellness practices. Patients split treatment into monthly payments. You get paid up front. Free to set up.</p>
           <a className="btn lime lg" href={FINANCING_LINK} target="_blank" rel="noopener sponsored">Book a free demo</a>
           <p className="sh-note">No cost to you to check. No long contract.</p>
         </div>
@@ -34,7 +34,8 @@ export default function PaymentPlans() {
       </section>
 
       <section className="wrap sh-plans">
-        <h2 className="sh-h2">Good fit for.</h2>
+        <h2 className="sh-h2">Who it's for.</h2>
+        <p className="sh-sub">Health and wellness practices only. Retail shops, restaurants and other businesses don't qualify.</p>
         <dl className="menu">
           {FITS.map(f => <div key={f}><dt>{f}</dt></div>)}
         </dl>

@@ -113,13 +113,13 @@ export default function Home() {
       </section>
 
       <section className="wrap sh-results" id="payment-plans">
-        <h2 className="sh-h2">Let customers pay over time.</h2>
-        <p className="sh-sub">Big ticket? Offer payment plans at checkout. You get paid up front. Free to set up.</p>
+        <h2 className="sh-h2">Run a health practice? Let patients pay over time.</h2>
+        <p className="sh-sub">For dental, med spa, vet and other health and wellness practices. Patients pay monthly. You get paid up front.</p>
         <div className="res-grid">
           <article className="res">
-            <p className="res-kind">Customer payment plans</p>
+            <p className="res-kind">Patient payment plans</p>
             <p className="res-big"><b>Free</b> <span>demo with our financing partner</span></p>
-            <ul className="res-facts"><li>Customers split the cost into monthly payments</li><li>You get paid up front</li><li>Book a short demo to see if it fits</li></ul>
+            <ul className="res-facts"><li>Patients split treatment into monthly payments</li><li>You get paid up front</li><li>Health and wellness practices only</li></ul>
             <a className="btn dark" href="/payment-plans">See how it works</a>
           </article>
         </div>
