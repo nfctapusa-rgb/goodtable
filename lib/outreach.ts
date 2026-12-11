@@ -24,15 +24,15 @@ export const STEPS = [
         `I ran into ${esc(p.business_name)}${p.city ? ` while looking at ${esc(p.category ?? "local businesses")} in ${esc(p.city)}` : ""} and wanted to send you something free.`,
         `Lokly checks how you show up on Google: your profile, reviews, photos, website and where you rank against the shops near you. It takes about a minute and you don't need to sign up.`,
         `<a href="${goUrl(p.id)}">See ${esc(p.business_name)}'s free Google report</a>`,
-        ...(p.website && p.place_id ? [`<b>Holiday deal through Jan 1:</b> we'll optimize your website for free (or rebuild it) and fix your Google profile, all in one $89 package. After that it's $25 a month and we keep your site and Google profile updated. <a href="${SITE()}/launch/${encodeURIComponent(p.place_id)}">Here's exactly what we'd do for ${esc(p.business_name)}</a>.`]
-          : [`<b>Holiday deal through Jan 1:</b> a free website build (or a free refresh of the one you have) plus Google profile setup, all in one $89 package. After that it's $25 a month and we keep both updated.`]),
+        ...(p.website && p.place_id ? [`<b>Launch deal:</b> we'll optimize your website for free (or rebuild it) and fix your Google profile, all in one $89 package. After that it's $25 a month and we keep your site and Google profile updated. <a href="${SITE()}/launch/${encodeURIComponent(p.place_id)}">Here's exactly what we'd do for ${esc(p.business_name)}</a>.`]
+          : [`<b>Launch deal:</b> a free website build (or a free refresh of the one you have) plus Google profile setup, all in one $89 package. After that it's $25 a month and we keep both updated.`]),
         `If anything looks off, I'm happy to walk you through it. Just reply.`] }) },
   { gapDays: 3, build: (p: any) => ({
       subject: `Re: Quick Google check for ${p.business_name}`,
       lines: [`Hi ${esc(first(p.contact_name))},`,
         `Following up in case this got buried. Most shops we check are missing 3 to 5 easy fixes on Google that cost them calls every week.`,
         `Your free report for ${esc(p.business_name)} is here: <a href="${goUrl(p.id)}">${SITE().replace(/^https?:\/\//, "")}/report</a>`,
-        `Quick reminder: our holiday deal ends Jan 1. Free website build or website optimization plus your Google profile, all for $89, then $25 a month for management. Reply "website" and I'll get you started.`] }) },
+        `Quick reminder about our launch deal: free website build or website optimization plus your Google profile, all for $89, then $25 a month for management. Reply "website" and I'll get you started.`] }) },
   { gapDays: 5, build: (p: any) => ({
       subject: `Last note about ${p.business_name}`,
       lines: [`Hi ${esc(first(p.contact_name))},`,
