@@ -96,7 +96,7 @@ footer img{height:22px;vertical-align:-5px;margin-right:6px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<div class="client"><img src="img/logo.png" alt="">Clarity &amp; Cut</div>
+<div class="client"><img src="/clients/clarity-and-cut/img/logo.png" alt="">Clarity &amp; Cut</div>
 <div class="by">prepared by <img src="/lokly-logo-white.png" alt="Lokly"></div>
 </div></header>
 
@@ -178,7 +178,7 @@ const F=[
  {id:'Anniversary',name:'Classic · 10 Years',note:'Anniversary + Sundays'},
  {id:'FreshCuts',name:'Classic · Fresh Cuts',note:'Four cuts + prices'}
 ];
-const src=id=>`flyers/${id}.html`;
+const src=id=>`/clients/clarity-and-cut/flyers/${id}.html`;
 const byId=Object.fromEntries(F.map(f=>[f.id,f]));
 let pick={front:'Storefront',back:'CutsHours'};
 try{const s=JSON.parse(localStorage.getItem('cc-pick')||'null');if(s&&byId[s.front]&&byId[s.back])pick=s}catch(e){}
