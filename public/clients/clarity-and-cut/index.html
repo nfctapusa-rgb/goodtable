@@ -90,6 +90,7 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
 .ok{display:none;text-align:center;padding:10px 0}
 .ok .check{width:60px;height:60px;border-radius:50%;background:var(--g);color:#1a1205;display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
 .err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px}
+@media(max-width:520px){.top .by span{display:none}.top .client{font-size:13px;white-space:nowrap}.top .client img{height:28px}.top .by img{height:22px}}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--mute);font-size:13px;text-align:center}
 footer img{height:22px;vertical-align:-5px;margin-right:6px}
 </style>
@@ -97,7 +98,7 @@ footer img{height:22px;vertical-align:-5px;margin-right:6px}
 <body>
 <header class="top"><div class="wrap">
 <div class="client"><img src="/clients/clarity-and-cut/img/logo.png" alt="">Clarity &amp; Cut</div>
-<div class="by">prepared by <img src="/lokly-logo-white.png" alt="Lokly"></div>
+<div class="by"><span>prepared by</span> <img src="/lokly-logo-white.png" alt="Lokly"></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
