@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clarity &amp; Cut · Pick your flyer | Lokly</title>
+<meta property="og:title" content="Clarity & Cut: pick your flyer">
+<meta property="og:description" content="Choose your flyer front and back, and see the latest website updates.">
+<meta property="og:image" content="https://lokly.pro/clients/clarity-and-cut/img/logo.png">
+<link rel="icon" href="/pin-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--panel:#151310;--panel2:#1b1814;--line:#2e2920;--gold:#d8b25f;--ink:#f4efe4;--mute:#a9a193;--g:linear-gradient(180deg,#fbe39a 0%,#e0b04a 45%,#a87618 55%,#f1cc6c 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding-bottom:140px}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);background:rgba(11,10,9,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.top .by{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.top .by img{height:26px;width:auto}
+.top .client{display:flex;align-items:center;gap:10px;font:800 15px Cinzel,serif;letter-spacing:.06em;color:var(--gold)}
+.top .client img{height:34px;width:auto}
+.hero{padding:54px 0 26px;text-align:center}
+.eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font:800 clamp(34px,6vw,60px)/1.05 Cinzel,serif;margin:0}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:40em;margin:16px auto 0;color:#d9d2c3;font-size:clamp(16px,2vw,18px)}
+.steps{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.steps span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:14px;color:#e6dcc6}
+.steps b{color:var(--gold)}
+h2{font:800 clamp(26px,4vw,38px)/1.1 Cinzel,serif;margin:0 0 8px}
+.sec{padding:34px 0}
+.sec .sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card.front,.card.back{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 36px rgba(0,0,0,.5)}
+.frame{position:relative;aspect-ratio:816/1056;overflow:hidden;background:#000;cursor:zoom-in}
+.frame iframe{position:absolute;left:0;top:0;width:816px;height:1056px;border:0;transform-origin:0 0;pointer-events:none}
+.frame .zoom{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.7);border:1px solid rgba(216,178,95,.5);color:var(--ink);border-radius:999px;font-size:12px;padding:5px 10px;pointer-events:none}
+.badges{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.badge{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--g);color:#1a1205}
+.badge.mock{background:#1d1a15;color:var(--gold);border:1px solid var(--gold)}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.meta h3{margin:0;font:700 16px Inter,sans-serif}
+.meta small{color:var(--mute);font-size:13px;margin-top:-6px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick button{font:600 14px Inter,sans-serif;height:40px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--g);color:#1a1205;border-color:transparent}
+.upd{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+@media(max-width:820px){.upd{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:8px 0;color:#e6dcc6}
+.box li b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--gold);color:var(--ink);background:transparent;cursor:pointer}
+.btn.gold{background:var(--g);color:#1a1205;border-color:transparent}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tag{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:10px}
+.tag.live{background:rgba(95,208,110,.15);color:#8fe39a}
+.tag.next{background:rgba(216,178,95,.15);color:var(--gold)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(18,16,13,.96);border-top:1px solid var(--gold);backdrop-filter:blur(10px)}
+.bar .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.sel{display:flex;gap:12px;flex:1;min-width:260px}
+.slot{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:6px 12px 6px 6px;flex:1;min-width:0}
+.slot .th{width:38px;height:49px;border-radius:6px;background:#000 center/cover;flex:none;overflow:hidden;position:relative}
+.slot .th iframe{position:absolute;left:0;top:0;width:816px;height:1056px;border:0;transform:scale(.0466);transform-origin:0 0;pointer-events:none}
+.slot small{display:block;color:var(--mute);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.slot b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .btn{flex:none}
+@media(max-width:620px){.bar .btn{width:100%}.sel{min-width:100%}}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+.lb{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb .big{position:relative;overflow:hidden;border:2px solid var(--gold);border-radius:8px;background:#000}
+.lb .big iframe{position:absolute;left:0;top:0;width:816px;height:1056px;border:0;transform-origin:0 0}
+.lb .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.x{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#111;color:var(--ink);font-size:22px;cursor:pointer}
+.modal{background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:24px;width:min(520px,92vw);color:var(--ink)}
+.modal h3{font:800 24px Cinzel,serif;margin:0 0 6px}
+.modal label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+.modal input,.modal textarea{width:100%;background:#0f0d0b;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:15px Inter,sans-serif;padding:12px}
+.modal textarea{min-height:90px;resize:vertical}
+.modal .pair{display:flex;gap:12px;margin-top:10px}
+.modal .pair div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.modal .pair small{display:block;color:var(--mute);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok .check{width:60px;height:60px;border-radius:50%;background:var(--g);color:#1a1205;display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
+.err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--mute);font-size:13px;text-align:center}
+footer img{height:22px;vertical-align:-5px;margin-right:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="client"><img src="img/logo.png" alt="">Clarity &amp; Cut</div>
+<div class="by">prepared by <img src="/lokly-logo-white.png" alt="Lokly"></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">For Carlos · Clarity &amp; Cut Barbershop</p>
+<h1>Pick your <span class="gt">flyer</span></h1>
+<p class="lead">Tap <b>Front</b> on the design you want on the front and <b>Back</b> on the one you want on the back, then hit <b>Send my pick</b>. Tap any flyer to see it full size. Every QR code goes straight to your Setmore booking page.</p>
+<div class="steps"><span><b>1</b> Choose a front</span><span><b>2</b> Choose a back</span><span><b>3</b> Send your pick</span></div>
+</div></section>
+
+<section class="sec" id="flyers"><div class="wrap">
+<h2>Flyer <span class="gt">designs</span></h2>
+<p class="sub">Front and back print on one 8.5 × 11 flyer. You can use the same design on both sides.</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec" id="website"><div class="wrap">
+<h2>Website <span class="gt">updates</span></h2>
+<p class="sub">Here's what's new on <a href="https://clarityandcutbarbershop.com" target="_blank" rel="noopener">clarityandcutbarbershop.com</a>.</p>
+<div class="upd">
+<div class="box">
+<span class="tag live">Live now</span>
+<ul>
+<li><b>New Shop page</b> in the menu, plus a "Take the look home" product section on the home page.</li>
+<li><b>Your products</b> with clean stock photos: Gummy Professional Hair Gel (Maximum Hold), Tip Top Matte Pomade, Tip Top Original Pomade and Tip Top Texture Powder.</li>
+<li>Every product marked <b>"In stock at the shop"</b> so people know to buy in store.</li>
+<li><b>Online ordering &amp; shipping: coming soon</b> section, with a "Call to hold one" button.</li>
+<li><b>New QR code</b> with your logo on every flyer. It goes straight to your Setmore booking page.</li>
+</ul>
+<div class="btns"><a class="btn gold" href="https://clarityandcutbarbershop.com/#shop" target="_blank" rel="noopener">See the Shop page</a><a class="btn" href="https://clarityandcutbarbershop.com" target="_blank" rel="noopener">Open the website</a></div>
+</div>
+<div class="box">
+<span class="tag next">Your notes · in progress</span>
+<ul>
+<li>"Our prices" heading changed to <b>"Menu"</b>.</li>
+<li><b>Yelp button</b> added next to Book online and Call, plus on the Reviews page.</li>
+<li>On phones, the <b>barber poles no longer cover</b> "Clarity &amp; Cut Barbershop". They sit beside the logo instead.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<footer><img src="/lokly-logo-white.png" alt="Lokly">Lokly · Local marketing for small businesses · Questions? Text Mark anytime.</footer>
+
+<div class="bar"><div class="wrap">
+<div class="sel">
+<div class="slot"><div class="th" id="thF"></div><div style="min-width:0"><small>Front</small><b id="nmF">Not picked</b></div></div>
+<div class="slot"><div class="th" id="thB"></div><div style="min-width:0"><small>Back</small><b id="nmB">Not picked</b></div></div>
+</div>
+<button class="btn gold" id="sendBtn">Send my pick</button>
+</div></div>
+
+<dialog id="lb"><button class="x" data-close aria-label="Close">×</button><div class="lb"><div class="big" id="big"></div><div class="row"><button class="btn gold" id="lbF">Use as front</button><button class="btn gold" id="lbB">Use as back</button><button class="btn" data-close>Close</button></div></div></dialog>
+
+<dialog id="sd"><div class="modal">
+<div id="formWrap">
+<h3>Send your <span class="gt">pick</span></h3>
+<p style="color:var(--mute);margin:0">Mark gets this right away, then he'll follow up with pricing.</p>
+<div class="pair"><div><small>Front</small><b id="sF"></b></div><div><small>Back</small><b id="sB"></b></div></div>
+<label for="nm">Your name</label><input id="nm" value="Carlos" autocomplete="name">
+<label for="nt">Anything to change? (optional)</label><textarea id="nt" placeholder="Example: change the Sunday hours to 11 to 4"></textarea>
+<div class="err" id="err"></div>
+<div class="btns"><button class="btn gold" id="go">Send to Mark</button><button class="btn" data-close>Cancel</button></div>
+</div>
+<div class="ok" id="ok"><div class="check">✓</div><h3>Got it!</h3><p style="color:#d9d2c3">Mark has your pick and will reach out with pricing.</p><button class="btn" data-close>Close</button></div>
+</div></dialog>
+
+<script>
+(()=>{
+const F=[
+ {id:'Storefront',name:'Gold · Storefront',note:'From your mockup',mock:1},
+ {id:'CutsHours',name:'Gold · Cuts & Hours',note:'From your mockup',mock:1},
+ {id:'MarbleMenu',name:'Gold · Menu & Prices',note:'Full price list'},
+ {id:'MarbleDeals',name:'Gold · $10 Mondays',note:'Plus 15% off military'},
+ {id:'MarbleProducts',name:'Gold · Products',note:'Gummy & Tip Top, in store now'},
+ {id:'MarbleAnniversary',name:'Gold · 10 Years',note:'2017–2027, Sundays starting Jan'},
+ {id:'Main',name:'Classic · Menu',note:'Black & gold price list'},
+ {id:'Monday',name:'Classic · $10 Monday',note:'With hours and reviews'},
+ {id:'Anniversary',name:'Classic · 10 Years',note:'Anniversary + Sundays'},
+ {id:'FreshCuts',name:'Classic · Fresh Cuts',note:'Four cuts + prices'}
+];
+const src=id=>`flyers/${id}.html`;
+const byId=Object.fromEntries(F.map(f=>[f.id,f]));
+let pick={front:'Storefront',back:'CutsHours'};
+try{const s=JSON.parse(localStorage.getItem('cc-pick')||'null');if(s&&byId[s.front]&&byId[s.back])pick=s}catch(e){}
+const grid=document.getElementById('grid');
+const scaleAll=()=>document.querySelectorAll('.frame').forEach(fr=>{const i=fr.querySelector('iframe');if(i)i.style.transform=`scale(${fr.clientWidth/816})`});
+F.forEach(f=>{
+ const c=document.createElement('article');c.className='card';c.dataset.id=f.id;
+ c.innerHTML=`<div class="frame" role="button" tabindex="0" aria-label="View ${f.name} full size"><iframe src="${src(f.id)}" loading="lazy" title="${f.name}" tabindex="-1"></iframe><div class="badges">${f.mock?'<span class="badge mock">Your mockup</span>':''}<span class="badge bF" hidden>Front</span><span class="badge bB" hidden>Back</span></div><span class="zoom">Tap to view</span></div>
+ <div class="meta"><h3>${f.name}</h3><small>${f.note}</small><div class="pick"><button data-side="front" aria-pressed="false">Front</button><button data-side="back" aria-pressed="false">Back</button></div></div>`;
+ grid.appendChild(c);
+});
+new ResizeObserver(scaleAll).observe(grid);
+const thumb=(el,id)=>{el.innerHTML=id?`<iframe src="${src(id)}" title="" tabindex="-1"></iframe>`:''};
+let lastF,lastB;
+function render(){
+ document.querySelectorAll('.card').forEach(c=>{
+  const id=c.dataset.id,f=pick.front===id,b=pick.back===id;
+  c.classList.toggle('front',f);c.classList.toggle('back',b);
+  c.querySelector('.bF').hidden=!f;c.querySelector('.bB').hidden=!b;
+  c.querySelector('[data-side=front]').setAttribute('aria-pressed',f);
+  c.querySelector('[data-side=back]').setAttribute('aria-pressed',b);
+ });
+ document.getElementById('nmF').textContent=pick.front?byId[pick.front].name:'Not picked';
+ document.getElementById('nmB').textContent=pick.back?byId[pick.back].name:'Not picked';
+ if(lastF!==pick.front){thumb(document.getElementById('thF'),pick.front);lastF=pick.front}
+ if(lastB!==pick.back){thumb(document.getElementById('thB'),pick.back);lastB=pick.back}
+ try{localStorage.setItem('cc-pick',JSON.stringify(pick))}catch(e){}
+}
+grid.addEventListener('click',e=>{
+ const b=e.target.closest('.pick button');
+ if(b){const id=b.closest('.card').dataset.id,s=b.dataset.side;pick[s]=pick[s]===id?null:id;render();return}
+ const fr=e.target.closest('.frame');if(fr)openLb(fr.closest('.card').dataset.id);
+});
+grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('frame')){e.preventDefault();openLb(e.target.closest('.card').dataset.id)}});
+const lb=document.getElementById('lb'),big=document.getElementById('big');let cur;
+function sizeBig(){const s=Math.min((innerWidth-40)/816,(innerHeight-120)/1056);big.style.width=816*s+'px';big.style.height=1056*s+'px';const i=big.querySelector('iframe');if(i)i.style.transform=`scale(${s})`}
+function openLb(id){cur=id;big.innerHTML=`<iframe src="${src(id)}" title="${byId[id].name}"></iframe>`;sizeBig();lb.showModal()}
+addEventListener('resize',sizeBig);
+document.getElementById('lbF').onclick=()=>{pick.front=cur;render();lb.close()};
+document.getElementById('lbB').onclick=()=>{pick.back=cur;render();lb.close()};
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
+const sd=document.getElementById('sd'),err=document.getElementById('err');
+document.getElementById('sendBtn').onclick=()=>{
+ if(!pick.front||!pick.back){alert('Pick a front and a back first.');return}
+ document.getElementById('sF').textContent=byId[pick.front].name;document.getElementById('sB').textContent=byId[pick.back].name;
+ document.getElementById('formWrap').style.display='';document.getElementById('ok').style.display='none';err.textContent='';sd.showModal();
+};
+document.getElementById('go').onclick=async e=>{
+ const btn=e.currentTarget;btn.disabled=true;btn.textContent='Sending…';err.textContent='';
+ const body={client:'Clarity & Cut Barbershop',front:byId[pick.front].name,back:byId[pick.back].name,name:document.getElementById('nm').value.slice(0,80),notes:document.getElementById('nt').value.slice(0,1500)};
+ try{const r=await fetch('/api/flyer-pick',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;
+  document.getElementById('formWrap').style.display='none';document.getElementById('ok').style.display='block';
+ }catch(x){
+  const t=`Clarity & Cut flyer pick%0AFront: ${encodeURIComponent(body.front)}%0ABack: ${encodeURIComponent(body.back)}%0A${encodeURIComponent(body.notes)}`;
+  err.innerHTML=`Couldn't send automatically. <a href="mailto:quickmarkr@gmail.com?subject=${encodeURIComponent('Clarity & Cut flyer pick')}&body=${t}">Email your pick to Mark</a> instead.`;
+ }finally{btn.disabled=false;btn.textContent='Send to Mark'}
+};
+render();scaleAll();
+})();
+</script>
+</body>
+</html>
